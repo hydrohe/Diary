@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>拾光日記 | 溫暖的個人手帳</title>
+    <style>
+        /* =========================================
+           設計變數與深淺色主題（紙感手帳風格）
+           ========================================= */
+        :root {
+            --bg-page: #FAF7F2;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F3EFE6;
+            --bg-header: rgba(250, 247, 242, 0.92);
+            --border-color: #E6DFD1;
+            --text-main: #2C2825;
+            --text-muted: #78716C;
+            --text-soft: #A8A29E;
+            --accent: #C87D55;
+            --accent-hover: #B06A44;
+            --accent-soft: #F5EBE4;
+            --danger: #DC2626;
+            --danger-soft: #FEE2E2;
+            --success: #059669;
+            --shadow-sm: 0 2px 8px rgba(44, 40, 37, 0.05);
+            --shadow-md: 0 8px 24px rgba(44, 40, 37, 0.12);
+            --shadow-lg: 0 16px 40px rgba(44, 40, 37, 0.18);
+
+            /* 五大生活格仔專屬柔和配色 */
+            --p-family-bg: #FFFBEB; --p-family-bd: #FDE68A; --p-family-tx: #92400E;
+            --p-career-bg: #F0F9FF; --p-career-bd: #BAE6FD; --p-career-tx: #075985;
+            --p-love-bg: #FFF1F2;   --p-love-bd: #FECDD3;   --p-love-tx: #9F1239;
+            --p-hobbies-bg: #ECFDF5;--p-hobbies-bd: #A7F3D0;--p-hobbies-tx: #065F46;
+            --p-friends-bg: #F5F3FF;--p-friends-bd: #DDD6FE;--p-friends-tx: #5B21B6;
+
+            --dot-color: rgba(120, 113, 108, 0.09);
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            --font-serif: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
+        }
+
+        html.dark {
+            --bg-page: #1A1816;
+            --bg-card: #262320;
+            --bg-subtle: #312D2A;
+            --bg-header: rgba(26, 24, 22, 0.92);
+            --border-color: #3E3935;
+            --text-main: #F5F3F0;
+            --text-muted: #A8A29E;
+            --text-soft: #78716C;
+            --accent: #D98A60;
+            --accent-hover: #E59B73;
+            --accent-soft: rgba(217, 138, 96, 0.18);
+            --danger: #F87171;
+            --danger-soft: rgba(220, 38, 38, 0.2);
+            --success: #34D399;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+
+            --p-family-bg: rgba(217, 119, 6, 0.14);  --p-family-bd: rgba(251, 191, 36, 0.3);  --p-family-tx: #FCD34D;
+            --p-career-bg: rgba(2, 132, 199, 0.14);  --p-career-bd: rgba(56, 189, 248, 0.3);  --p-career-tx: #7DD3FC;
+            --p-love-bg: rgba(225, 29, 72, 0.14);    --p-love-bd: rgba(251, 113, 133, 0.3);   --p-love-tx: #FDA4AF;
+            --p-hobbies-bg: rgba(5, 150, 105, 0.14); --p-hobbies-bd: rgba(52, 211, 153, 0.3); --p-hobbies-tx: #6EE7B7;
+            --p-friends-bg: rgba(124, 58, 237, 0.14);--p-friends-bd: rgba(167, 139, 250, 0.3);--p-friends-tx: #C4B5FD;
+
+            --dot-color: rgba(255, 255, 255, 0.045);
+        }
+
+        /* =========================================
+           基礎重置與版面
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-page);
+            background-image: radial-gradient(var(--dot-color) 1px, transparent 0);
+            background-size: 24px 24px;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        button, input, textarea, select {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =========================================
+           頂部導覽列
+           ========================================= */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: var(--bg-header);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #FFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .brand-sub {
+            margin: 0;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .icon-btn {
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+        }
+
+        .btn-primary {
+            padding: 9px 14px;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #FFF;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: var(--shadow-sm);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            padding: 9px 14px;
+            border-radius: 12px;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 0.88rem;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+            transition: background-color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        .btn-danger {
+            padding: 9px 14px;
+            border-radius: 12px;
+            background: var(--danger-soft);
+            color: var(--danger);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        /* 備份下拉選單 */
+        .dropdown-wrap {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            min-width: 190px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            box-shadow: var(--shadow-md);
+            padding: 6px;
+            z-index: 60;
+        }
+
+        .dropdown-item {
+            width: 100%;
+            text-align: left;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-main);
+        }
+
+        .dropdown-item:hover {
+            background: var(--bg-subtle);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 4px 6px;
+        }
+
+        /* =========================================
+           主容器與統計區
+           ========================================= */
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 16px 16px 96px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 12px 10px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-label {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .stat-value {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .stat-value.accent {
+            color: var(--accent);
+        }
+
+        .stat-unit {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           搜尋與篩選列
+           ========================================= */
+        .filter-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.9rem;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .input-control, .select-control {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-page);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-box .input-control {
+            padding-left: 34px;
+        }
+
+        .input-control:focus, .select-control:focus, .textarea-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .select-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .select-control {
+            width: auto;
+            min-width: 118px;
+        }
+
+        .tag-filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag-chip {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tag-chip.active {
+            background: var(--accent);
+            color: #FFF;
+        }
+
+        /* =========================================
+           日記清單卡片
+           ========================================= */
+        .entries-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 720px) {
+            .entries-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .entry-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .entry-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
+        }
+
+        .entry-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .entry-date {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .mood-badge {
+            font-size: 0.76rem;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--bg-subtle);
+            font-weight: 500;
+        }
+
+        .entry-title {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-size: 1.12rem;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .entry-preview {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .pillar-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .pillar-pill {
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid transparent;
+        }
+
+        .p-family  { background: var(--p-family-bg);  border-color: var(--p-family-bd);  color: var(--p-family-tx); }
+        .p-career  { background: var(--p-career-bg);  border-color: var(--p-career-bd);  color: var(--p-career-tx); }
+        .p-love    { background: var(--p-love-bg);    border-color: var(--p-love-bd);    color: var(--p-love-tx); }
+        .p-hobbies { background: var(--p-hobbies-bg); border-color: var(--p-hobbies-bd); color: var(--p-hobbies-tx); }
+        .p-friends { background: var(--p-friends-bg); border-color: var(--p-friends-bd); color: var(--p-friends-tx); }
+
+        .entry-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: auto;
+        }
+
+        .entry-tag {
+            font-size: 0.72rem;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 48px 20px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-color);
+            border-radius: 20px;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           右下角浮動「＋ 寫日記」按鈕
+           ========================================= */
+        .fab {
+            position: fixed;
+            right: 20px;
+            bottom: 22px;
+            z-index: 35;
+            padding: 14px 20px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #FFF;
+            font-size: 0.95rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        .fab:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .fab:active {
+            transform: scale(0.95);
+        }
+
+        /* =========================================
+           彈窗系統（編輯器、檢視詳情、刪除/匯入確認）
+           ========================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0;
+        }
+
+        @media (min-width: 640px) {
+            .modal-backdrop {
+                align-items: center;
+                padding: 20px;
+            }
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 780px;
+            max-height: 94vh;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px 24px 0 0;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-sheet.small {
+            max-width: 400px;
+            border-radius: 22px;
+            margin: 16px;
+            align-self: center;
+        }
+
+        @media (min-width: 640px) {
+            .modal-sheet {
+                border-radius: 24px;
+                max-height: 90vh;
+            }
+        }
+
+        .modal-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--bg-page);
+            flex-shrink: 0;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            padding: 18px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 12px 18px;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-page);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .form-row.two-col {
+                grid-template-columns: 180px 1fr;
+            }
+        }
+
+        .textarea-control {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-page);
+            font-size: 0.94rem;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        /* 心情選擇器 */
+        .mood-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .mood-btn {
+            padding: 7px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-page);
+            font-size: 0.84rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s;
+        }
+
+        .mood-btn.selected {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 700;
+            box-shadow: 0 0 0 2px var(--accent-soft);
+        }
+
+        /* 五大生活格仔編輯區 */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 600px) {
+            .pillars-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 760px) {
+            .pillars-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .pillar-box.span-2 {
+                grid-column: span 2;
+            }
+        }
+
+        .pillar-box {
+            border-radius: 14px;
+            padding: 10px 12px;
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pillar-box label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .pillar-box textarea {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            resize: none;
+            outline: none;
+            color: var(--text-main);
+            min-height: 54px;
+        }
+
+        /* 詳情檢視頁 */
+        .detail-content {
+            white-space: pre-wrap;
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: var(--text-main);
+        }
+
+        .detail-pillar-card {
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .detail-pillar-card strong {
+            display: block;
+            margin-bottom: 3px;
+            font-size: 0.8rem;
+        }
+
+        /* Toast 提示 */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 84px;
+            transform: translateX(-50%) translateY(10px);
+            z-index: 200;
+            background: var(--text-main);
+            color: var(--bg-page);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 520px) {
+            .hide-mobile {
+                display: none;
+            }
+            .brand-sub {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 隱藏的 JSON 匯入選擇器 -->
+    <input type="file" id="importFileInput" accept=".json,application/json" class="hidden">
+
+    <!-- 頂部導覽列 -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">📖</div>
+                <div>
+                    <h1 class="brand-title">拾光日記</h1>
+                    <p class="brand-sub">記錄日常的微光與生活五格</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="dropdown-wrap" id="backupWrap">
+                    <button type="button" class="icon-btn" id="backupMenuBtn" title="備份與還原">
+                        <span>💾</span>
+                        <span class="hide-mobile">備份</span>
+                    </button>
+                    <div id="backupMenu" class="dropdown-menu hidden">
+                        <button type="button" class="dropdown-item" id="exportJsonBtn">📦 匯出 JSON 備份</button>
+                        <button type="button" class="dropdown-item" id="exportTxtBtn">📄 匯出純文字 (.txt)</button>
+                        <div class="dropdown-divider"></div>
+                        <button type="button" class="dropdown-item" id="importJsonBtn">📥 匯入 JSON 還原</button>
+                    </div>
+                </div>
+                <button type="button" class="icon-btn" id="themeToggleBtn" title="切換淺色／深色模式">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <button type="button" class="btn-primary" id="headerNewBtn">
+                    <span>＋</span>
+                    <span>寫日記</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="container">
+        <!-- 統計卡片 -->
+        <section class="stats-grid" aria-label="寫作統計">
+            <div class="stat-card">
+                <div class="stat-label">總篇數</div>
+                <div class="stat-value accent" id="statTotal">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">總字數</div>
+                <div class="stat-value" id="statWords">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">連續寫作</div>
+                <div class="stat-value"><span id="statStreak">0</span> <span class="stat-unit">天</span></div>
+            </div>
+        </section>
+
+        <!-- 搜尋與篩選 -->
+        <section class="filter-card" aria-label="搜尋與篩選">
+            <div class="search-row">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" class="input-control" placeholder="搜尋標題、內文、標籤或五大生活格仔...">
+                </div>
+                <div class="select-group">
+                    <select id="moodFilter" class="select-control" aria-label="依心情篩選">
+                        <option value="all">所有心情</option>
+                    </select>
+                    <select id="sortOrder" class="select-control" aria-label="排序方式">
+                        <option value="desc">日期：新到舊</option>
+                        <option value="asc">日期：舊到新</option>
+                    </select>
+                </div>
+            </div>
+            <div id="tagFilterRow" class="tag-filter-row"></div>
+        </section>
+
+        <!-- 日記清單 -->
+        <section id="entriesList" class="entries-grid" aria-label="日記清單"></section>
+    </main>
+
+    <!-- 右下角明顯浮動按鈕 -->
+    <button type="button" class="fab" id="fabNewBtn" aria-label="新增日記">
+        <span>＋</span>
+        <span>寫日記</span>
+    </button>
+
+    <!-- 編輯／新增日記 Modal -->
+    <div id="editorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h2 class="modal-title" id="editorModalTitle">撰寫新日記</h2>
+                <button type="button" class="icon-btn" id="closeEditorXBtn" aria-label="關閉">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row two-col">
+                    <div>
+                        <label class="form-label" for="entryDate">日期</label>
+                        <input type="date" id="entryDate" class="input-control">
+                    </div>
+                    <div>
+                        <label class="form-label" for="entryTitle">標題（選填）</label>
+                        <input type="text" id="entryTitle" class="input-control" placeholder="畀今日一個小標題...">
+                    </div>
+                </div>
+
+                <div>
+                    <span class="form-label">今日心情</span>
+                    <div id="moodSelector" class="mood-grid"></div>
+                </div>
+
+                <div>
+                    <span class="form-label">每日五大生活格仔（選填，留空亦無問題）</span>
+                    <div class="pillars-grid">
+                        <div class="pillar-box p-family">
+                            <label for="entryFamily">🏡 家庭</label>
+                            <textarea id="entryFamily" placeholder="同屋企人傾咗咩、發生咗咩暖心事..."></textarea>
+                        </div>
+                        <div class="pillar-box p-career">
+                            <label for="entryCareer">💼 事業</label>
+                            <textarea id="entryCareer" placeholder="工作進度、靈感或今日小成就..."></textarea>
+                        </div>
+                        <div class="pillar-box p-love">
+                            <label for="entryLove">💕 愛情</label>
+                            <textarea id="entryLove" placeholder="心動時刻、關係感受或相處點滴..."></textarea>
+                        </div>
+                        <div class="pillar-box p-hobbies">
+                            <label for="entryHobbies">🎨 興趣</label>
+                            <textarea id="entryHobbies" placeholder="睇書、運動、聽歌或放鬆時刻..."></textarea>
+                        </div>
+                        <div class="pillar-box p-friends span-2">
+                            <label for="entryFriends">🤝 朋友</label>
+                            <textarea id="entryFriends" placeholder="同邊個見咗面、傾咗咩開心事或互相支持嘅時刻..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label" for="entryContent">主要日記隨筆</label>
+                    <textarea id="entryContent" rows="5" class="textarea-control" placeholder="親愛的自己，今日發生咗咩值得記低嘅事呢？"></textarea>
+                </div>
+
+                <div>
+                    <label class="form-label" for="entryTags">自訂標籤（用逗號分隔，例如：日常, 旅遊, 感謝）</label>
+                    <input type="text" id="entryTags" class="input-control" placeholder="日常, 好心情">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" id="cancelEditorBtn">取消</button>
+                <button type="button" class="btn-primary" id="saveEntryBtn">💾 儲存日記</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 檢視完整日記 Modal -->
+    <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <span id="detailDateMood" style="font-size:0.86rem;font-weight:600;color:var(--text-muted);"></span>
+                <button type="button" class="icon-btn" id="closeDetailXBtn" aria-label="關閉">✕</button>
+            </div>
+            <div class="modal-body">
+                <h2 id="detailTitle" style="margin:0;font-family:var(--font-serif);font-size:1.4rem;"></h2>
+                <div id="detailPillars" class="pillars-grid hidden"></div>
+                <div id="detailContent" class="detail-content"></div>
+                <div id="detailTags" class="entry-tags"></div>
+            </div>
+            <div class="modal-footer" style="justify-content: space-between;">
+                <button type="button" class="btn-danger" id="detailDeleteBtn">🗑 刪除</button>
+                <div style="display:flex;gap:8px;">
+                    <button type="button" class="btn-secondary" id="detailCloseBtn">關閉</button>
+                    <button type="button" class="btn-primary" id="detailEditBtn">✏️ 編輯</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 刪除確認 Modal -->
+    <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-sheet small">
+            <div class="modal-header">
+                <h3 class="modal-title">刪除日記</h3>
+            </div>
+            <div class="modal-body">
+                <p style="margin:0;font-size:0.94rem;color:var(--text-muted);">確定要永久刪除呢篇日記嗎？刪除後無法復原。</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" id="cancelDeleteBtn">取消</button>
+                <button type="button" class="btn-danger" id="confirmDeleteBtn">確定刪除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 匯入 JSON 選擇模式 Modal -->
+    <div id="importModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-sheet small">
+            <div class="modal-header">
+                <h3 class="modal-title">匯入 JSON 備份</h3>
+            </div>
+            <div class="modal-body">
+                <p id="importDesc" style="margin:0;font-size:0.94rem;color:var(--text-muted);"></p>
+            </div>
+            <div class="modal-footer" style="flex-direction:column;align-items:stretch;">
+                <button type="button" class="btn-primary" id="importMergeBtn" style="justify-content:center;">合併現有紀錄（保留舊日記）</button>
+                <button type="button" class="btn-danger" id="importOverwriteBtn" style="justify-content:center;">覆蓋現有紀錄（以備份檔取代）</button>
+                <button type="button" class="btn-secondary" id="importCancelBtn">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 提示訊息 -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // --- 常數設定（沿用原本儲存鑰匙，確保舊日記完整保留） ---
+            var STORAGE_KEY = 'shiguang_diary_entries_v1';
+            var THEME_KEY = 'shiguang_diary_theme';
+
+            var MOODS = [
+                { id: 'happy',     label: '開心', emoji: '😊' },
+                { id: 'calm',      label: '平靜', emoji: '🌿' },
+                { id: 'fulfilled', label: '充實', emoji: '✨' },
+                { id: 'grateful',  label: '感恩', emoji: '🙏' },
+                { id: 'thinking',  label: '思考', emoji: '💭' },
+                { id: 'tired',     label: '疲累', emoji: '☕' },
+                { id: 'sad',       label: '低落', emoji: '🌧️' }
+            ];
+
+            var PILLARS = [
+                { key: 'family',  label: '家庭', emoji: '🏡', cls: 'p-family' },
+                { key: 'career',  label: '事業', emoji: '💼', cls: 'p-career' },
+                { key: 'love',    label: '愛情', emoji: '💕', cls: 'p-love' },
+                { key: 'hobbies', label: '興趣', emoji: '🎨', cls: 'p-hobbies' },
+                { key: 'friends', label: '朋友', emoji: '🤝', cls: 'p-friends' }
+            ];
+
+            // --- 應用程式狀態 ---
+            var entries = [];
+            var editingId = null;
+            var viewingId = null;
+            var selectedMood = 'calm';
+            var activeTagFilter = null;
+            var pendingImportData = null;
+            var toastTimer = null;
+
+            // --- 工具函式 ---
+            function $(id) {
+                return document.getElementById(id);
+            }
+
+            function getTodayStr() {
+                var d = new Date();
+                var y = d.getFullYear();
+                var m = String(d.getMonth() + 1).padStart(2, '0');
+                var day = String(d.getDate()).padStart(2, '0');
+                return y + '-' + m + '-' + day;
+            }
+
+            function escapeHtml(str) {
+                if (str === null || str === undefined) return '';
+                return String(str).replace(/[&<>"']/g, function (c) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+                });
+            }
+
+            function showToast(msg) {
+                var el = $('toast');
+                el.textContent = msg;
+                el.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    el.classList.remove('show');
+                }, 2500);
+            }
+
+            // 向下相容舊日記結構，缺少欄位自動補預設值
+            function normalizeEntry(raw) {
+                var now = Date.now();
+                var tags = [];
+                if (Array.isArray(raw.tags)) {
+                    tags = raw.tags.map(function (t) { return String(t).trim(); }).filter(Boolean);
+                } else if (typeof raw.tags === 'string') {
+                    tags = raw.tags.split(/[,\uFF0C]/).map(function (t) { return t.trim(); }).filter(Boolean);
+                }
+                return {
+                    id: raw.id ? String(raw.id) : ('entry-' + now + '-' + Math.random().toString(36).slice(2, 7)),
+                    date: typeof raw.date === 'string' && raw.date ? raw.date : getTodayStr(),
+                    title: typeof raw.title === 'string' ? raw.title : '',
+                    mood: typeof raw.mood === 'string' && raw.mood ? raw.mood : 'calm',
+                    content: typeof raw.content === 'string' ? raw.content : '',
+                    tags: tags,
+                    family: typeof raw.family === 'string' ? raw.family : '',
+                    career: typeof raw.career === 'string' ? raw.career : '',
+                    love: typeof raw.love === 'string' ? raw.love : '',
+                    hobbies: typeof raw.hobbies === 'string' ? raw.hobbies : '',
+                    friends: typeof raw.friends === 'string' ? raw.friends : '',
+                    createdAt: raw.createdAt || raw.updatedAt || now,
+                    updatedAt: raw.updatedAt || raw.createdAt || now
+                };
+            }
+
+            function getMoodObj(moodId) {
+                for (var i = 0; i < MOODS.length; i++) {
+                    if (MOODS[i].id === moodId) return MOODS[i];
+                }
+                return MOODS[1];
+            }
+
+            // --- localStorage 讀寫 ---
+            function loadEntries() {
+                try {
+                    var raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        var parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) {
+                            entries = parsed.map(normalizeEntry);
+                            return;
+                        }
+                    }
+                    entries = [normalizeEntry({
+                        id: 'welcome-entry',
+                        date: getTodayStr(),
+                        title: '歡迎來到拾光日記',
+                        mood: 'grateful',
+                        tags: ['日常', '開始'],
+                        family: '同屋企人食咗頓溫馨嘅晚飯。',
+                        career: '幫自己建立咗每日寫日記嘅好習慣。',
+                        love: '記得好好愛自己。',
+                        hobbies: '試下用呢五個格仔記錄生活點滴！',
+                        friends: '搵個好朋友傾吓偈，分享最近嘅小確幸。',
+                        content: '呢度係你嘅專屬個人手帳空間。\n\n新版已經重新打造，完全唔依賴外部網絡庫，手機同電腦都一樣流暢穩定。\n點擊頂部或右下角嘅「＋ 寫日記」，即刻開始記錄今日啦！',
+                        createdAt: Date.now(),
+                        updatedAt: Date.now()
+                    })];
+                    saveEntriesToStorage();
+                } catch (err) {
+                    console.error('讀取日記失敗:', err);
+                    entries = [];
+                    showToast('讀取本地資料時發生問題');
+                }
+            }
+
+            function saveEntriesToStorage() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+                } catch (err) {
+                    console.error('儲存日記失敗:', err);
+                    showToast('儲存失敗，請檢查瀏覽器儲存空間');
+                }
+            }
+
+            // --- 深淺色模式 ---
+            function applyTheme(isDark) {
+                if (isDark) {
+                    document.documentElement.classList.add('dark');
+                    $('themeIcon').textContent = '☀️';
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    $('themeIcon').textContent = '🌙';
+                }
+            }
+
+            function initTheme() {
+                var saved = localStorage.getItem(THEME_KEY);
+                if (saved === 'dark') {
+                    applyTheme(true);
+                } else if (saved === 'light') {
+                    applyTheme(false);
+                } else {
+                    applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                }
+            }
+
+            function toggleTheme() {
+                var isDark = !document.documentElement.classList.contains('dark');
+                applyTheme(isDark);
+                localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+            }
+
+            // --- 統計計算 ---
+            function calculateStreak() {
+                if (entries.length === 0) return 0;
+                var dateSet = {};
+                entries.forEach(function (e) { dateSet[e.date] = true; });
+                var today = getTodayStr();
+                var d = new Date(today + 'T00:00:00');
+
+                if (!dateSet[today]) {
+                    d.setDate(d.getDate() - 1);
+                    var yStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+                    if (!dateSet[yStr]) return 0;
+                }
+
+                var streak = 0;
+                while (true) {
+                    var str = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+                    if (dateSet[str]) {
+                        streak++;
+                        d.setDate(d.getDate() - 1);
+                    } else {
+                        break;
+                    }
+                }
+                return streak;
+            }
+
+            function updateStats() {
+                var totalWords = 0;
+                entries.forEach(function (e) {
+                    var text = [e.title, e.content, e.family, e.career, e.love, e.hobbies, e.friends].join('');
+                    totalWords += text.replace(/\s+/g, '').length;
+                });
+                $('statTotal').textContent = String(entries.length);
+                $('statWords').textContent = totalWords.toLocaleString();
+                $('statStreak').textContent = String(calculateStreak());
+            }
+
+            // --- 渲染篩選與日記列表 ---
+            function populateMoodFilter() {
+                var sel = $('moodFilter');
+                MOODS.forEach(function (m) {
+                    var opt = document.createElement('option');
+                    opt.value = m.id;
+                    opt.textContent = m.emoji + ' ' + m.label;
+                    sel.appendChild(opt);
+                });
+            }
+
+            function renderMoodSelector() {
+                var wrap = $('moodSelector');
+                wrap.innerHTML = '';
+                MOODS.forEach(function (m) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'mood-btn' + (selectedMood === m.id ? ' selected' : '');
+                    btn.textContent = m.emoji + ' ' + m.label;
+                    btn.addEventListener('click', function () {
+                        selectedMood = m.id;
+                        renderMoodSelector();
+                    });
+                    wrap.appendChild(btn);
+                });
+            }
+
+            function renderTagFilters() {
+                var wrap = $('tagFilterRow');
+                wrap.innerHTML = '';
+                var seen = {};
+                var allTags = [];
+                entries.forEach(function (e) {
+                    (e.tags || []).forEach(function (t) {
+                        if (t && !seen[t]) {
+                            seen[t] = true;
+                            allTags.push(t);
+                        }
+                    });
+                });
+                if (allTags.length === 0) return;
+
+                var allBtn = document.createElement('button');
+                allBtn.type = 'button';
+                allBtn.className = 'tag-chip' + (!activeTagFilter ? ' active' : '');
+                allBtn.textContent = '全部標籤';
+                allBtn.addEventListener('click', function () {
+                    activeTagFilter = null;
+                    renderList();
+                });
+                wrap.appendChild(allBtn);
+
+                allTags.forEach(function (tag) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'tag-chip' + (activeTagFilter === tag ? ' active' : '');
+                    btn.textContent = '#' + tag;
+                    btn.addEventListener('click', function () {
+                        activeTagFilter = activeTagFilter === tag ? null : tag;
+                        renderList();
+                    });
+                    wrap.appendChild(btn);
+                });
+            }
+
+            function renderList() {
+                updateStats();
+                renderTagFilters();
+
+                var listEl = $('entriesList');
+                var keyword = $('searchInput').value.trim().toLowerCase();
+                var moodFilter = $('moodFilter').value;
+                var sortOrder = $('sortOrder').value;
+
+                var filtered = entries.filter(function (e) {
+                    if (moodFilter !== 'all' && e.mood !== moodFilter) return false;
+                    if (activeTagFilter && (e.tags || []).indexOf(activeTagFilter) === -1) return false;
+                    if (!keyword) return true;
+                    var haystack = [
+                        e.title, e.content, e.family, e.career, e.love, e.hobbies, e.friends,
+                        (e.tags || []).join(' ')
+                    ].join(' ').toLowerCase();
+                    return haystack.indexOf(keyword) !== -1;
+                });
+
+                filtered.sort(function (a, b) {
+                    if (a.date !== b.date) {
+                        return sortOrder === 'desc' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date);
+                    }
+                    return sortOrder === 'desc' ? (b.updatedAt - a.updatedAt) : (a.updatedAt - b.updatedAt);
+                });
+
+                listEl.innerHTML = '';
+                if (filtered.length === 0) {
+                    listEl.innerHTML = '<div class="empty-state">搵唔到符合條件嘅日記，試下換個關鍵字或者撳「＋ 寫日記」開始記錄啦。</div>';
+                    return;
+                }
+
+                filtered.forEach(function (entry) {
+                    var mood = getMoodObj(entry.mood);
+                    var card = document.createElement('article');
+                    card.className = 'entry-card';
+                    card.addEventListener('click', function () {
+                        openDetailModal(entry.id);
+                    });
+
+                    var pillarHtml = PILLARS.filter(function (p) {
+                        return entry[p.key] && entry[p.key].trim().length > 0;
+                    }).map(function (p) {
+                        return '<span class="pillar-pill ' + p.cls + '">' + p.emoji + ' ' + p.label + '</span>';
+                    }).join('');
+
+                    var tagsHtml = (entry.tags || []).slice(0, 4).map(function (t) {
+                        return '<span class="entry-tag">#' + escapeHtml(t) + '</span>';
+                    }).join('');
+
+                    var displayTitle = entry.title.trim() || '無標題日記';
+                    var previewText = entry.content.trim() || '（點擊檢視生活五格內容）';
+
+                    card.innerHTML =
+                        '<div class="entry-card-top">' +
+                            '<span class="entry-date">' + escapeHtml(entry.date) + '</span>' +
+                            '<span class="mood-badge">' + mood.emoji + ' ' + mood.label + '</span>' +
+                        '</div>' +
+                        '<h3 class="entry-title">' + escapeHtml(displayTitle) + '</h3>' +
+                        (pillarHtml ? '<div class="pillar-pills">' + pillarHtml + '</div>' : '') +
+                        '<p class="entry-preview">' + escapeHtml(previewText) + '</p>' +
+                        (tagsHtml ? '<div class="entry-tags">' + tagsHtml + '</div>' : '');
+
+                    listEl.appendChild(card);
+                });
+            }
+
+            // --- 新增 / 編輯 Modal ---
+            function openEditorModal(entryId) {
+                editingId = entryId || null;
+                if (editingId) {
+                    var entry = entries.find(function (e) { return e.id === editingId; });
+                    if (!entry) return;
+                    $('editorModalTitle').textContent = '編輯日記';
+                    $('entryDate').value = entry.date;
+                    $('entryTitle').value = entry.title;
+                    selectedMood = entry.mood || 'calm';
+                    $('entryFamily').value = entry.family || '';
+                    $('entryCareer').value = entry.career || '';
+                    $('entryLove').value = entry.love || '';
+                    $('entryHobbies').value = entry.hobbies || '';
+                    $('entryFriends').value = entry.friends || '';
+                    $('entryContent').value = entry.content || '';
+                    $('entryTags').value = (entry.tags || []).join(', ');
+                } else {
+                    $('editorModalTitle').textContent = '撰寫新日記';
+                    $('entryDate').value = getTodayStr();
+                    $('entryTitle').value = '';
+                    selectedMood = 'calm';
+                    $('entryFamily').value = '';
+                    $('entryCareer').value = '';
+                    $('entryLove').value = '';
+                    $('entryHobbies').value = '';
+                    $('entryFriends').value = '';
+                    $('entryContent').value = '';
+                    $('entryTags').value = '';
+                }
+                renderMoodSelector();
+                $('editorModal').classList.remove('hidden');
+            }
+
+            function closeEditorModal() {
+                $('editorModal').classList.add('hidden');
+                editingId = null;
+            }
+
+            function saveFromEditor() {
+                var date = $('entryDate').value || getTodayStr();
+                var title = $('entryTitle').value.trim();
+                var family = $('entryFamily').value.trim();
+                var career = $('entryCareer').value.trim();
+                var love = $('entryLove').value.trim();
+                var hobbies = $('entryHobbies').value.trim();
+                var friends = $('entryFriends').value.trim();
+                var content = $('entryContent').value.trim();
+                var tagsRaw = $('entryTags').value;
+                var tags = tagsRaw.split(/[,\uFF0C]/).map(function (t) { return t.trim(); }).filter(Boolean);
+
+                if (!title && !content && !family && !career && !love && !hobbies && !friends) {
+                    showToast('請至少填寫標題、內文或任何一個生活格仔呀');
+                    return;
+                }
+
+                var now = Date.now();
+                if (editingId) {
+                    var idx = entries.findIndex(function (e) { return e.id === editingId; });
+                    if (idx !== -1) {
+                        entries[idx] = normalizeEntry({
+                            id: editingId,
+                            date: date,
+                            title: title || '無標題日記',
+                            mood: selectedMood,
+                            content: content,
+                            tags: tags,
+                            family: family,
+                            career: career,
+                            love: love,
+                            hobbies: hobbies,
+                            friends: friends,
+                            createdAt: entries[idx].createdAt,
+                            updatedAt: now
+                        });
+                    }
+                    showToast('日記已更新 ✨');
+                } else {
+                    entries.unshift(normalizeEntry({
+                        id: 'entry-' + now + '-' + Math.random().toString(36).slice(2, 6),
+                        date: date,
+                        title: title || '無標題日記',
+                        mood: selectedMood,
+                        content: content,
+                        tags: tags,
+                        family: family,
+                        career: career,
+                        love: love,
+                        hobbies: hobbies,
+                        friends: friends,
+                        createdAt: now,
+                        updatedAt: now
+                    }));
+                    showToast('已儲存新日記 ✨');
+                }
+
+                saveEntriesToStorage();
+                closeEditorModal();
+                renderList();
+            }
+
+            // --- 詳情檢視 Modal ---
+            function openDetailModal(id) {
+                var entry = entries.find(function (e) { return e.id === id; });
+                if (!entry) return;
+                viewingId = id;
+                var mood = getMoodObj(entry.mood);
+
+                $('detailDateMood').textContent = entry.date + '  ·  ' + mood.emoji + ' ' + mood.label;
+                $('detailTitle').textContent = entry.title.trim() || '無標題日記';
+                $('detailContent').textContent = entry.content.trim() || '（無主要隨筆內容）';
+
+                var pillarsEl = $('detailPillars');
+                var filledPillars = PILLARS.filter(function (p) { return entry[p.key] && entry[p.key].trim(); });
+                if (filledPillars.length > 0) {
+                    pillarsEl.classList.remove('hidden');
+                    pillarsEl.innerHTML = filledPillars.map(function (p) {
+                        return '<div class="detail-pillar-card ' + p.cls + '"><strong>' + p.emoji + ' ' + p.label + '</strong>' + escapeHtml(entry[p.key]).replace(/\n/g, '<br>') + '</div>';
+                    }).join('');
+                } else {
+                    pillarsEl.classList.add('hidden');
+                    pillarsEl.innerHTML = '';
+                }
+
+                var tagsEl = $('detailTags');
+                tagsEl.innerHTML = (entry.tags || []).map(function (t) {
+                    return '<span class="entry-tag">#' + escapeHtml(t) + '</span>';
+                }).join('');
+
+                $('detailModal').classList.remove('hidden');
+            }
+
+            function closeDetailModal() {
+                $('detailModal').classList.add('hidden');
+                viewingId = null;
+            }
+
+            // --- 刪除確認 Modal ---
+            function openDeleteModal() {
+                if (!viewingId) return;
+                $('deleteModal').classList.remove('hidden');
+            }
+
+            function closeDeleteModal() {
+                $('deleteModal').classList.add('hidden');
+            }
+
+            function executeDelete() {
+                if (!viewingId) return;
+                entries = entries.filter(function (e) { return e.id !== viewingId; });
+                saveEntriesToStorage();
+                closeDeleteModal();
+                closeDetailModal();
+                renderList();
+                showToast('日記已刪除');
+            }
+
+            // --- 匯出與匯入備份 ---
+            function downloadFile(content, filename, mime) {
+                var blob = new Blob([content], { type: mime });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            function exportJSON() {
+                $('backupMenu').classList.add('hidden');
+                if (entries.length === 0) {
+                    showToast('目前冇日記可以匯出');
+                    return;
+                }
+                downloadFile(JSON.stringify(entries, null, 2), '拾光日記備份_' + getTodayStr() + '.json', 'application/json;charset=utf-8');
+                showToast('已匯出 JSON 備份檔');
+            }
+
+            function exportTXT() {
+                $('backupMenu').classList.add('hidden');
+                if (entries.length === 0) {
+                    showToast('目前冇日記可以匯出');
+                    return;
+                }
+                var lines = entries.map(function (e) {
+                    var mood = getMoodObj(e.mood);
+                    var pillarTxt = PILLARS.filter(function (p) { return e[p.key]; }).map(function (p) {
+                        return p.emoji + ' ' + p.label + '：' + e[p.key];
+                    }).join('\n');
+                    var tagTxt = (e.tags || []).map(function (t) { return '#' + t; }).join(' ');
+                    return '========================================\n' +
+                        '日期：' + e.date + '\n' +
+                        '心情：' + mood.emoji + ' ' + mood.label + '\n' +
+                        '標題：' + (e.title || '無標題日記') + '\n' +
+                        '標籤：' + (tagTxt || '無') + '\n' +
+                        (pillarTxt ? '----------------------------------------\n' + pillarTxt + '\n' : '') +
+                        '----------------------------------------\n' +
+                        (e.content || '') + '\n';
+                }).join('\n\n');
+                downloadFile(lines, '拾光日記備份_' + getTodayStr() + '.txt', 'text/plain;charset=utf-8');
+                showToast('已匯出純文字 (.txt) 備份檔');
+            }
+
+            function handleImportChange(event) {
+                var file = event.target.files && event.target.files[0];
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function (ev) {
+                    try {
+                        var parsed = JSON.parse(ev.target.result);
+                        if (!Array.isArray(parsed)) {
+                            showToast('備份檔格式唔啱，需要係 JSON 陣列');
+                            return;
+                        }
+                        pendingImportData = parsed.map(normalizeEntry);
+                        $('importDesc').textContent = '偵測到備份檔入面有 ' + pendingImportData.length + ' 篇日記，請問你想合併定覆蓋現有紀錄？';
+                        $('importModal').classList.remove('hidden');
+                    } catch (err) {
+                        console.error(err);
+                        showToast('讀取 JSON 失敗，請確認檔案冇損壞');
+                    }
+                };
+                reader.readAsText(file);
+            }
+
+            function applyImport(mode) {
+                if (!pendingImportData) return;
+                if (mode === 'overwrite') {
+                    entries = pendingImportData.slice();
+                    saveEntriesToStorage();
+                    renderList();
+                    showToast('已覆蓋並還原 ' + entries.length + ' 篇日記！');
+                } else {
+                    var seen = {};
+                    entries.forEach(function (e) { seen[e.id] = true; });
+                    var added = 0;
+                    pendingImportData.forEach(function (e) {
+                        if (!seen[e.id]) {
+                            entries.push(e);
+                            seen[e.id] = true;
+                            added++;
+                        }
+                    });
+                    saveEntriesToStorage();
+                    renderList();
+                    showToast(added > 0 ? '成功合併匯入 ' + added + ' 篇日記！' : '所有日記已經存在，冇新增內容');
+                }
+                pendingImportData = null;
+                $('importModal').classList.add('hidden');
+            }
+
+            // --- 綁定所有互動事件 ---
+            function bindEvents() {
+                $('themeToggleBtn').addEventListener('click', toggleTheme);
+
+                // 備份下拉選單
+                $('backupMenuBtn').addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    $('backupMenu').classList.toggle('hidden');
+                });
+                document.addEventListener('click', function (e) {
+                    if (!$('backupWrap').contains(e.target)) {
+                        $('backupMenu').classList.add('hidden');
+                    }
+                });
+
+                $('exportJsonBtn').addEventListener('click', exportJSON);
+                $('exportTxtBtn').addEventListener('click', exportTXT);
+                $('importJsonBtn').addEventListener('click', function () {
+                    $('backupMenu').classList.add('hidden');
+                    $('importFileInput').value = '';
+                    $('importFileInput').click();
+                });
+                $('importFileInput').addEventListener('change', handleImportChange);
+
+                // 新增日記按鈕（頂部與右下角）
+                $('headerNewBtn').addEventListener('click', function () { openEditorModal(null); });
+                $('fabNewBtn').addEventListener('click', function () { openEditorModal(null); });
+
+                // 搜尋與篩選
+                $('searchInput').addEventListener('input', renderList);
+                $('moodFilter').addEventListener('change', renderList);
+                $('sortOrder').addEventListener('change', renderList);
+
+                // 編輯器 Modal
+                $('closeEditorXBtn').addEventListener('click', closeEditorModal);
+                $('cancelEditorBtn').addEventListener('click', closeEditorModal);
+                $('saveEntryBtn').addEventListener('click', saveFromEditor);
+
+                // 詳情 Modal
+                $('closeDetailXBtn').addEventListener('click', closeDetailModal);
+                $('detailCloseBtn').addEventListener('click', closeDetailModal);
+                $('detailEditBtn').addEventListener('click', function () {
+                    var id = viewingId;
+                    closeDetailModal();
+                    openEditorModal(id);
+                });
+                $('detailDeleteBtn').addEventListener('click', openDeleteModal);
+
+                // 刪除確認 Modal
+                $('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
+                $('confirmDeleteBtn').addEventListener('click', executeDelete);
+
+                // 匯入模式 Modal
+                $('importMergeBtn').addEventListener('click', function () { applyImport('merge'); });
+                $('importOverwriteBtn').addEventListener('click', function () { applyImport('overwrite'); });
+                $('importCancelBtn').addEventListener('click', function () {
+                    pendingImportData = null;
+                    $('importModal').classList.add('hidden');
+                });
+            }
+
+            // --- 啟動應用 ---
+            function init() {
+                initTheme();
+                populateMoodFilter();
+                loadEntries();
+                bindEvents();
+                renderList();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
