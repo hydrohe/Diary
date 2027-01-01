@@ -809,6 +809,15 @@
             }
         }
     </style>
+    <link rel="manifest" href="/Diary/manifest.json">
+    <meta name="theme-color" content="#8b5e3c">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/Diary/sw.js').catch(() => {});
+            });
+        }
+    </script>
 </head>
 <body>
 
