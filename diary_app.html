@@ -22,10 +22,10 @@
                 radial-gradient(circle at 82% 78%, rgba(186, 212, 196, 0.45) 0%, transparent 38%),
                 linear-gradient(135deg, #dfeae3 0%, #c8dbd0 100%);
             --header-bg: rgba(223, 234, 227, 0.58);
-            --modal-bg: rgba(240, 246, 242, 0.84);
+            --modal-bg: rgba(240, 246, 242, 0.86);
             --glass-bg: rgba(255, 255, 255, 0.52);
-            --glass-bg-strong: rgba(255, 255, 255, 0.72);
-            --glass-border: 1px solid rgba(255, 255, 255, 0.72);
+            --glass-bg-strong: rgba(255, 255, 255, 0.74);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.74);
             --glass-shadow: 0 10px 30px rgba(33, 51, 41, 0.08);
             --glass-shadow-hover: 0 14px 36px rgba(33, 51, 41, 0.14);
 
@@ -35,8 +35,8 @@
             --accent-hover: #2d4f3d;
             --accent-soft: rgba(58, 99, 77, 0.12);
 
-            --pillar-bg: rgba(255, 255, 255, 0.48);
-            --pillar-border: 1px solid rgba(255, 255, 255, 0.74);
+            --pillar-bg: rgba(255, 255, 255, 0.52);
+            --pillar-border: 1px solid rgba(255, 255, 255, 0.78);
             --danger: #b54545;
             --danger-bg: rgba(181, 69, 69, 0.12);
 
@@ -54,7 +54,7 @@
                 radial-gradient(circle at 80% 76%, rgba(190, 210, 219, 0.48) 0%, transparent 38%),
                 linear-gradient(135deg, #e1eaee 0%, #c4d5dc 100%);
             --header-bg: rgba(225, 234, 238, 0.62);
-            --modal-bg: rgba(235, 242, 246, 0.86);
+            --modal-bg: rgba(235, 242, 246, 0.88);
             --glass-shadow: 0 10px 30px rgba(30, 47, 56, 0.08);
             --glass-shadow-hover: 0 14px 36px rgba(30, 47, 56, 0.14);
             --text-primary: #1e2f38;
@@ -73,7 +73,7 @@
                 radial-gradient(circle at 82% 76%, rgba(154, 184, 164, 0.40) 0%, transparent 38%),
                 linear-gradient(135deg, #eae6e1 0%, #d5cbc0 100%);
             --header-bg: rgba(234, 230, 225, 0.62);
-            --modal-bg: rgba(244, 240, 235, 0.86);
+            --modal-bg: rgba(244, 240, 235, 0.88);
             --glass-shadow: 0 10px 30px rgba(45, 37, 32, 0.08);
             --glass-shadow-hover: 0 14px 36px rgba(45, 37, 32, 0.14);
             --text-primary: #2d2520;
@@ -92,7 +92,7 @@
                 radial-gradient(circle at 82% 78%, rgba(220, 214, 188, 0.46) 0%, transparent 38%),
                 linear-gradient(135deg, #e8ebe2 0%, #d2dacb 100%);
             --header-bg: rgba(232, 235, 226, 0.62);
-            --modal-bg: rgba(242, 244, 236, 0.86);
+            --modal-bg: rgba(242, 244, 236, 0.88);
             --glass-shadow: 0 10px 30px rgba(36, 48, 38, 0.08);
             --glass-shadow-hover: 0 14px 36px rgba(36, 48, 38, 0.14);
             --text-primary: #243026;
@@ -111,7 +111,7 @@
                 radial-gradient(circle at 82% 76%, rgba(202, 210, 206, 0.45) 0%, transparent 38%),
                 linear-gradient(135deg, #e6e9e7 0%, #cfd6d2 100%);
             --header-bg: rgba(230, 233, 231, 0.62);
-            --modal-bg: rgba(240, 242, 241, 0.86);
+            --modal-bg: rgba(240, 242, 241, 0.88);
             --glass-shadow: 0 10px 30px rgba(31, 38, 35, 0.08);
             --glass-shadow-hover: 0 14px 36px rgba(31, 38, 35, 0.14);
             --text-primary: #1f2623;
@@ -539,7 +539,7 @@
             margin: 0;
             font-size: 0.88rem;
             color: var(--text-primary);
-            opacity: 0.86;
+            opacity: 0.88;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -636,7 +636,7 @@
             flex: 1;
             min-width: 0;
             color: var(--text-primary);
-            opacity: 0.9;
+            opacity: 0.92;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -1297,7 +1297,7 @@
         </div>
     </div>
 
-    <!-- 刪除確認 Modal（取代 confirm()） -->
+    <!-- 刪除確認 Modal -->
     <div class="modal-backdrop" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
         <div class="modal-sheet" style="max-width:400px;">
             <div class="modal-header">
@@ -1375,7 +1375,7 @@
                 }
             }
 
-            // 只喺 HTTPS GitHub Pages 網域下註冊 Service Worker
+            // 僅於 HTTPS GitHub Pages 網域下註冊 Service Worker
             function registerServiceWorkerSafely() {
                 try {
                     if (
@@ -1475,6 +1475,25 @@
                 return Math.floor(idx);
             }
 
+            // 取得舊版與新版資料欄位兼容（同時讀取 summary / content）
+            function getEntrySummaryText(entry) {
+                if (!entry) return '';
+                var text = entry.summary || entry.content || '';
+                return String(text).trim();
+            }
+
+            // 取得舊版與新版五大範疇欄位兼容（同時支援 flat 與 nested）
+            function getPillarText(entry, key) {
+                if (!entry) return '';
+                if (entry[key] && String(entry[key]).trim()) {
+                    return String(entry[key]).trim();
+                }
+                if (entry.pillars && entry.pillars[key] && String(entry.pillars[key]).trim()) {
+                    return String(entry.pillars[key]).trim();
+                }
+                return '';
+            }
+
             // 內嵌 SVG 示範圖（零外部 URL 依賴）
             function makeDemoSvg(bgTop, bgBot, label) {
                 var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">'
@@ -1499,7 +1518,7 @@
                         title: '微雨中的清晨咖啡',
                         mood: '平靜',
                         summary: '早起泡了一杯手沖咖啡，聽着窗外細雨，替新一年寫下幾個溫柔又清晰的小目標。',
-                        family: '一家人一齊食早餐，氣氛輕鬆温暖。',
+                        family: '一家人一齊食早餐，氣氛輕鬆溫暖。',
                         career: '將手頭上的重點工作整理好清單，步調從容許多。',
                         love: '',
                         hobbies: '試玩新版日記 App 的自選封面功能與 5 款晨霧主題。',
@@ -1516,7 +1535,7 @@
                     {
                         id: 'demo-2',
                         date: '2026-12-31',
-                        title: '歲末靜思（無總結排版示範）',
+                        title: '歲末靜思（無總結仍有五大格仔預覽）',
                         mood: '感恩',
                         summary: '',
                         family: '好好陪伴家人，珍惜每一次團聚。',
@@ -1598,12 +1617,12 @@
                     date: raw.date ? String(raw.date) : getTodayStr(),
                     title: raw.title ? String(raw.title) : '',
                     mood: raw.mood && MOOD_META[raw.mood] ? raw.mood : '平靜',
-                    summary: raw.summary ? String(raw.summary) : (raw.content ? String(raw.content) : ''),
-                    family: raw.family ? String(raw.family) : '',
-                    career: raw.career ? String(raw.career) : '',
-                    love: raw.love ? String(raw.love) : '',
-                    hobbies: raw.hobbies ? String(raw.hobbies) : '',
-                    friends: raw.friends ? String(raw.friends) : '',
+                    summary: getEntrySummaryText(raw),
+                    family: getPillarText(raw, 'family'),
+                    career: getPillarText(raw, 'career'),
+                    love: getPillarText(raw, 'love'),
+                    hobbies: getPillarText(raw, 'hobbies'),
+                    friends: getPillarText(raw, 'friends'),
                     tags: Array.isArray(raw.tags) ? raw.tags.map(String).filter(Boolean) : [],
                     photos: photos,
                     coverIndex: cIdx,
@@ -1638,7 +1657,7 @@
             }
 
             // =========================================================
-            // 4. 渲染清單與篩選列
+            // 4. 渲染清單與篩選列（確保永遠渲染 5 大生活格仔預覽）
             // =========================================================
             function renderMoodFilters() {
                 var row = $('moodFilterRow');
@@ -1666,23 +1685,31 @@
                     if (moodFilter !== '全部' && e.mood !== moodFilter) return false;
                     if (!q) return true;
                     var hay = [
-                        e.date, e.title, e.mood, e.summary,
-                        e.family, e.career, e.love, e.hobbies, e.friends,
+                        e.date, e.title, e.mood, getEntrySummaryText(e),
+                        getPillarText(e, 'family'),
+                        getPillarText(e, 'career'),
+                        getPillarText(e, 'love'),
+                        getPillarText(e, 'hobbies'),
+                        getPillarText(e, 'friends'),
                         (e.tags || []).join(' ')
                     ].join(' ').toLowerCase();
                     return hay.indexOf(q) !== -1;
                 });
             }
 
-            function renderMiniPillarsHtml(entry) {
-                var filled = PILLARS.filter(function (p) {
-                    return entry[p.key] && entry[p.key].trim().length > 0;
+            function getFilledPillars(entry) {
+                return PILLARS.filter(function (p) {
+                    return getPillarText(entry, p.key).length > 0;
                 });
+            }
+
+            function renderMiniPillarsHtml(entry) {
+                var filled = getFilledPillars(entry);
                 if (!filled.length) return '';
                 return '<div class="mini-pillars">' + filled.map(function (p) {
                     return '<div class="mini-pillar">'
                         + '<span class="mini-pillar-label">' + p.icon + ' ' + escapeHtml(p.label) + '</span>'
-                        + '<span class="mini-pillar-text">' + escapeHtml(entry[p.key].trim()) + '</span>'
+                        + '<span class="mini-pillar-text">' + escapeHtml(getPillarText(entry, p.key)) + '</span>'
                         + '</div>';
                 }).join('') + '</div>';
             }
@@ -1718,7 +1745,10 @@
                 listEl.innerHTML = filtered.map(function (e) {
                     var moodIcon = MOOD_META[e.mood] || '🌿';
                     var titleText = e.title ? escapeHtml(e.title) : '無標題日記';
-                    var hasSummary = Boolean(e.summary && e.summary.trim());
+                    var summaryText = getEntrySummaryText(e);
+                    var hasSummary = summaryText.length > 0;
+                    var filledPillars = getFilledPillars(e);
+                    var hasPillars = filledPillars.length > 0;
                     var hasPhotos = Boolean(e.photos && e.photos.length > 0);
                     var coverIdx = getCoverIndex(e);
                     var coverSrc = hasPhotos ? e.photos[coverIdx] : '';
@@ -1729,8 +1759,9 @@
                         + '<span class="mood-badge">' + moodIcon + ' ' + escapeHtml(e.mood) + '</span>'
                         + '</div>';
 
+                    // 方案 1：緊湊貼頂
                     if (layoutMode === 'compact') {
-                        var thumbClass = hasSummary ? 'size-lg' : 'size-sm';
+                        var thumbClass = (hasSummary || hasPillars) ? 'size-lg' : 'size-sm';
                         var thumbHtml = hasPhotos
                             ? '<div class="compact-thumb-wrap ' + thumbClass + '">'
                               + '<img src="' + coverSrc + '" alt="日記封面" style="object-position:center ' + posY + '%;">'
@@ -1743,7 +1774,7 @@
                             + '<div class="compact-head">'
                             +   '<div class="compact-text">'
                             +     '<h3 class="card-title">' + titleText + '</h3>'
-                            +     (hasSummary ? '<p class="card-summary">' + escapeHtml(e.summary.trim()) + '</p>' : '')
+                            +     (hasSummary ? '<p class="card-summary">' + escapeHtml(summaryText) + '</p>' : '')
                             +   '</div>'
                             +   thumbHtml
                             + '</div>'
@@ -1752,7 +1783,7 @@
                             + '</article>';
                     }
 
-                    // 方案 2：下方橫圖
+                    // 方案 2：下方橫圖（順序：日期心情 → 標題 → 隨筆摘要 → 五大生活格仔 → 橫幅封面 → 標籤）
                     var bannerHtml = hasPhotos
                         ? '<div class="card-banner">'
                           + '<img src="' + coverSrc + '" alt="日記封面" style="object-position:center ' + posY + '%;">'
@@ -1763,7 +1794,7 @@
                     return '<article class="entry-card" data-id="' + escapeHtml(e.id) + '">'
                         + headerHtml
                         + '<h3 class="card-title">' + titleText + '</h3>'
-                        + (hasSummary ? '<p class="card-summary">' + escapeHtml(e.summary.trim()) + '</p>' : '')
+                        + (hasSummary ? '<p class="card-summary">' + escapeHtml(summaryText) + '</p>' : '')
                         + renderMiniPillarsHtml(e)
                         + bannerHtml
                         + renderTagsHtml(e)
@@ -1852,7 +1883,6 @@
                         + '</div>';
                 }).join('');
 
-                // 設為封面事件
                 var coverBtns = grid.querySelectorAll('[data-cover-idx]');
                 for (var i = 0; i < coverBtns.length; i++) {
                     coverBtns[i].addEventListener('click', function () {
@@ -1862,7 +1892,6 @@
                     });
                 }
 
-                // 移除相片事件（自動調整 editingCoverIndex）
                 var removeBtns = grid.querySelectorAll('[data-remove-idx]');
                 for (var j = 0; j < removeBtns.length; j++) {
                     removeBtns[j].addEventListener('click', function () {
@@ -1897,12 +1926,12 @@
                 $('entryTitle').value = entry ? entry.title : '';
                 $('entryMood').value = entry ? entry.mood : '平靜';
                 $('entryTags').value = entry && entry.tags ? entry.tags.join(' ') : '';
-                $('entrySummary').value = entry ? entry.summary : '';
-                $('pillarFamily').value = entry ? entry.family : '';
-                $('pillarCareer').value = entry ? entry.career : '';
-                $('pillarLove').value = entry ? entry.love : '';
-                $('pillarHobbies').value = entry ? entry.hobbies : '';
-                $('pillarFriends').value = entry ? entry.friends : '';
+                $('entrySummary').value = entry ? getEntrySummaryText(entry) : '';
+                $('pillarFamily').value = entry ? getPillarText(entry, 'family') : '';
+                $('pillarCareer').value = entry ? getPillarText(entry, 'career') : '';
+                $('pillarLove').value = entry ? getPillarText(entry, 'love') : '';
+                $('pillarHobbies').value = entry ? getPillarText(entry, 'hobbies') : '';
+                $('pillarFriends').value = entry ? getPillarText(entry, 'friends') : '';
 
                 draftPhotos = entry && entry.photos ? entry.photos.slice() : [];
                 editingCoverIndex = entry ? getCoverIndex(entry) : 0;
@@ -1970,15 +1999,17 @@
                     + '<span class="mood-badge">' + moodIcon + ' ' + escapeHtml(entry.mood) + '</span>'
                     + '</div>';
 
-                if (entry.summary && entry.summary.trim()) {
-                    html += '<p class="detail-summary">' + escapeHtml(entry.summary.trim()) + '</p>';
+                var summaryText = getEntrySummaryText(entry);
+                if (summaryText) {
+                    html += '<p class="detail-summary">' + escapeHtml(summaryText) + '</p>';
                 }
 
                 PILLARS.forEach(function (p) {
-                    if (entry[p.key] && entry[p.key].trim()) {
+                    var text = getPillarText(entry, p.key);
+                    if (text) {
                         html += '<div class="detail-pillar-card">'
                             + '<div class="detail-pillar-title">' + p.icon + ' ' + escapeHtml(p.label) + '</div>'
-                            + '<p class="detail-pillar-body">' + escapeHtml(entry[p.key].trim()) + '</p>'
+                            + '<p class="detail-pillar-body">' + escapeHtml(text) + '</p>'
                             + '</div>';
                     }
                 });
@@ -2048,9 +2079,11 @@
                     lines.push('日期：' + e.date + '  心情：' + e.mood);
                     if (e.title) lines.push('標題：' + e.title);
                     if (e.tags && e.tags.length) lines.push('標籤：' + e.tags.map(function (t) { return '#' + t; }).join(' '));
-                    if (e.summary) lines.push('\n' + e.summary);
+                    var summaryText = getEntrySummaryText(e);
+                    if (summaryText) lines.push('\n' + summaryText);
                     PILLARS.forEach(function (p) {
-                        if (e[p.key]) lines.push('\n[' + p.label + ']\n' + e[p.key]);
+                        var text = getPillarText(e, p.key);
+                        if (text) lines.push('\n[' + p.label + ']\n' + text);
                     });
                     if (e.photos && e.photos.length) lines.push('\n（附相片 ' + e.photos.length + ' 張）');
                     lines.push('');
