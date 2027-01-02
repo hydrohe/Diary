@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="rainforest">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>拾光日記 · 晨霧雨林手帳</title>
+    <!-- PWA 與 GitHub Pages (/Diary/) 整合設定 -->
+    <link rel="manifest" href="/Diary/manifest.json">
+    <meta name="theme-color" content="#3a634d" id="metaThemeColor">
+    <link rel="apple-touch-icon" href="icon.png">
+    <style>
+        /* =========================================================
+           5 款晨霧雨林色系主題 + 高透磨砂玻璃（Glassmorphism）
+           ========================================================= */
+        :root,
+        :root[data-theme="rainforest"] {
+            --bg-base: #d4e3da;
+            --bg-image:
+                radial-gradient(circle at 12% 16%, rgba(112, 162, 132, 0.56) 0%, transparent 42%),
+                radial-gradient(circle at 86% 24%, rgba(154, 194, 174, 0.58) 0%, transparent 40%),
+                radial-gradient(circle at 48% 82%, rgba(74, 120, 94, 0.38) 0%, transparent 48%),
+                radial-gradient(circle at 82% 78%, rgba(186, 212, 196, 0.45) 0%, transparent 38%),
+                linear-gradient(135deg, #dfeae3 0%, #c8dbd0 100%);
+            --header-bg: rgba(223, 234, 227, 0.58);
+            --modal-bg: rgba(240, 246, 242, 0.84);
+            --glass-bg: rgba(255, 255, 255, 0.52);
+            --glass-bg-strong: rgba(255, 255, 255, 0.72);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.72);
+            --glass-shadow: 0 10px 30px rgba(33, 51, 41, 0.08);
+            --glass-shadow-hover: 0 14px 36px rgba(33, 51, 41, 0.14);
+
+            --text-primary: #213329;
+            --text-muted: #5b7365;
+            --accent: #3a634d;
+            --accent-hover: #2d4f3d;
+            --accent-soft: rgba(58, 99, 77, 0.12);
+
+            --pillar-bg: rgba(255, 255, 255, 0.48);
+            --pillar-border: 1px solid rgba(255, 255, 255, 0.74);
+            --danger: #b54545;
+            --danger-bg: rgba(181, 69, 69, 0.12);
+
+            --radius-card: 18px;
+            --radius-control: 12px;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        :root[data-theme="slate"] {
+            --bg-base: #c7d6dd;
+            --bg-image:
+                radial-gradient(circle at 14% 18%, rgba(203, 219, 224, 0.74) 0%, transparent 44%),
+                radial-gradient(circle at 86% 22%, rgba(128, 160, 176, 0.56) 0%, transparent 42%),
+                radial-gradient(circle at 52% 84%, rgba(73, 106, 122, 0.40) 0%, transparent 48%),
+                radial-gradient(circle at 80% 76%, rgba(190, 210, 219, 0.48) 0%, transparent 38%),
+                linear-gradient(135deg, #e1eaee 0%, #c4d5dc 100%);
+            --header-bg: rgba(225, 234, 238, 0.62);
+            --modal-bg: rgba(235, 242, 246, 0.86);
+            --glass-shadow: 0 10px 30px rgba(30, 47, 56, 0.08);
+            --glass-shadow-hover: 0 14px 36px rgba(30, 47, 56, 0.14);
+            --text-primary: #1e2f38;
+            --text-muted: #526a75;
+            --accent: #496a7a;
+            --accent-hover: #385360;
+            --accent-soft: rgba(73, 106, 122, 0.13);
+        }
+
+        :root[data-theme="wood"] {
+            --bg-base: #d6cdc2;
+            --bg-image:
+                radial-gradient(circle at 15% 16%, rgba(217, 203, 189, 0.74) 0%, transparent 44%),
+                radial-gradient(circle at 84% 25%, rgba(176, 148, 125, 0.52) 0%, transparent 42%),
+                radial-gradient(circle at 46% 85%, rgba(124, 99, 82, 0.36) 0%, transparent 48%),
+                radial-gradient(circle at 82% 76%, rgba(154, 184, 164, 0.40) 0%, transparent 38%),
+                linear-gradient(135deg, #eae6e1 0%, #d5cbc0 100%);
+            --header-bg: rgba(234, 230, 225, 0.62);
+            --modal-bg: rgba(244, 240, 235, 0.86);
+            --glass-shadow: 0 10px 30px rgba(45, 37, 32, 0.08);
+            --glass-shadow-hover: 0 14px 36px rgba(45, 37, 32, 0.14);
+            --text-primary: #2d2520;
+            --text-muted: #6e5e53;
+            --accent: #7c6352;
+            --accent-hover: #644f41;
+            --accent-soft: rgba(124, 99, 82, 0.13);
+        }
+
+        :root[data-theme="dawn"] {
+            --bg-base: #d2dacb;
+            --bg-image:
+                radial-gradient(circle at 14% 14%, rgba(232, 223, 197, 0.82) 0%, transparent 42%),
+                radial-gradient(circle at 85% 24%, rgba(196, 172, 108, 0.48) 0%, transparent 42%),
+                radial-gradient(circle at 48% 84%, rgba(122, 168, 138, 0.42) 0%, transparent 48%),
+                radial-gradient(circle at 82% 78%, rgba(220, 214, 188, 0.46) 0%, transparent 38%),
+                linear-gradient(135deg, #e8ebe2 0%, #d2dacb 100%);
+            --header-bg: rgba(232, 235, 226, 0.62);
+            --modal-bg: rgba(242, 244, 236, 0.86);
+            --glass-shadow: 0 10px 30px rgba(36, 48, 38, 0.08);
+            --glass-shadow-hover: 0 14px 36px rgba(36, 48, 38, 0.14);
+            --text-primary: #243026;
+            --text-muted: #5f6b5c;
+            --accent: #8f7a3e;
+            --accent-hover: #736230;
+            --accent-soft: rgba(143, 122, 62, 0.14);
+        }
+
+        :root[data-theme="mica"] {
+            --bg-base: #cfd6d2;
+            --bg-image:
+                radial-gradient(circle at 14% 18%, rgba(220, 227, 224, 0.78) 0%, transparent 44%),
+                radial-gradient(circle at 86% 22%, rgba(170, 181, 176, 0.54) 0%, transparent 42%),
+                radial-gradient(circle at 48% 84%, rgba(111, 124, 118, 0.36) 0%, transparent 48%),
+                radial-gradient(circle at 82% 76%, rgba(202, 210, 206, 0.45) 0%, transparent 38%),
+                linear-gradient(135deg, #e6e9e7 0%, #cfd6d2 100%);
+            --header-bg: rgba(230, 233, 231, 0.62);
+            --modal-bg: rgba(240, 242, 241, 0.86);
+            --glass-shadow: 0 10px 30px rgba(31, 38, 35, 0.08);
+            --glass-shadow-hover: 0 14px 36px rgba(31, 38, 35, 0.14);
+            --text-primary: #1f2623;
+            --text-muted: #59635e;
+            --accent: #434d48;
+            --accent-hover: #323a36;
+            --accent-soft: rgba(67, 77, 72, 0.12);
+        }
+
+        /* =========================================================
+           基礎樣式與固定背景光斑
+           ========================================================= */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            background-color: var(--bg-base);
+            background-image: var(--bg-image);
+            background-attachment: fixed;
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.25s ease;
+        }
+
+        button, input, textarea, select {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        /* =========================================================
+           頂部磨砂導航列
+           ========================================================= */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: var(--header-bg);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.68);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.3s ease;
+        }
+
+        .header-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--glass-bg-strong);
+            border: var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 1.12rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        /* 通用按鈕 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: var(--radius-control);
+            font-size: 0.86rem;
+            font-weight: 600;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-glass {
+            background: var(--glass-bg);
+            border: var(--glass-border);
+            color: var(--text-primary);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .btn-glass:hover {
+            background: var(--glass-bg-strong);
+        }
+
+        .btn-danger {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid rgba(181, 69, 69, 0.25);
+        }
+
+        .btn-sm {
+            padding: 6px 11px;
+            font-size: 0.78rem;
+            border-radius: 10px;
+        }
+
+        /* =========================================================
+           主容器
+           ========================================================= */
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 14px 16px 98px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* 5 款主題色切換列 */
+        .theme-switcher-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 2px 2px 4px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .theme-switcher-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .theme-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            border: var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s ease;
+        }
+
+        .theme-pill.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+        }
+
+        .theme-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            flex-shrink: 0;
+        }
+
+        /* 卡片排版切換器 */
+        .layout-switcher-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .layout-switcher-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .segmented-toggle {
+            display: inline-flex;
+            padding: 3px;
+            border-radius: 999px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            border: var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .seg-btn {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .seg-btn.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+        }
+
+        /* 工具列：搜尋 / 心情篩選 / 備份 */
+        .toolbar-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            border: var(--glass-border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--glass-shadow);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 0;
+            padding: 9px 12px;
+            border-radius: var(--radius-control);
+            border: var(--glass-border);
+            background: rgba(255, 255, 255, 0.65);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-input:focus {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: var(--accent);
+        }
+
+        .mood-filter-row {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+        }
+
+        .mood-filter-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-chip {
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.52);
+            border: var(--glass-border);
+            color: var(--text-muted);
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.18s ease;
+        }
+
+        .filter-chip.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .utility-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.55);
+            padding-top: 8px;
+        }
+
+        .entry-count {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .backup-btns {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        /* =========================================================
+           日記清單與卡片（磨砂玻璃）
+           ========================================================= */
+        .entries-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .entry-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            border: var(--glass-border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--glass-shadow);
+            padding: 15px 16px;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .entry-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glass-shadow-hover);
+            background: rgba(255, 255, 255, 0.62);
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .card-date {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.02em;
+        }
+
+        .mood-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.68);
+            border: var(--glass-border);
+            color: var(--text-primary);
+        }
+
+        /* 方案 1（緊湊貼頂）佈局 */
+        .compact-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .compact-text {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 1.06rem;
+            font-weight: 700;
+            line-height: 1.35;
+            word-break: break-word;
+        }
+
+        .card-summary {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            opacity: 0.86;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.5;
+        }
+
+        .compact-thumb-wrap {
+            position: relative;
+            flex-shrink: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .compact-thumb-wrap.size-lg {
+            width: 84px;
+            height: 84px;
+        }
+
+        .compact-thumb-wrap.size-sm {
+            width: 56px;
+            height: 56px;
+        }
+
+        .compact-thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 方案 2（下方橫圖）佈局 */
+        .card-banner {
+            position: relative;
+            width: 100%;
+            height: 150px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+            margin-top: 2px;
+        }
+
+        .card-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-count-pill {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            background: rgba(20, 30, 25, 0.68);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        /* 五大生活範疇小格仔預覽 */
+        .mini-pillars {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .mini-pillar {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            background: var(--pillar-bg);
+            border: var(--pillar-border);
+            border-radius: 12px;
+            padding: 7px 10px;
+            font-size: 0.82rem;
+            line-height: 1.45;
+        }
+
+        .mini-pillar-label {
+            font-weight: 700;
+            color: var(--accent);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .mini-pillar-text {
+            flex: 1;
+            min-width: 0;
+            color: var(--text-primary);
+            opacity: 0.9;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag-pill {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 44px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: var(--glass-border);
+            border-radius: var(--radius-card);
+            color: var(--text-muted);
+        }
+
+        .empty-state p {
+            margin: 8px 0 16px;
+            font-size: 0.9rem;
+        }
+
+        .empty-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* 浮動新增按鈕 (FAB) */
+        .fab {
+            position: fixed;
+            right: 20px;
+            bottom: 22px;
+            z-index: 45;
+            background: var(--accent);
+            color: #fff;
+            padding: 13px 20px;
+            border-radius: 999px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.18s ease, background-color 0.2s ease;
+        }
+
+        .fab:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* =========================================================
+           Modal 彈窗（編輯 / 詳情 / 匯入 / 刪除確認）
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(20, 32, 26, 0.36);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        @media (min-width: 640px) {
+            .modal-backdrop {
+                align-items: center;
+                padding: 20px;
+            }
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 740px;
+            max-height: 92vh;
+            background: var(--modal-bg);
+            backdrop-filter: blur(22px) saturate(150%);
+            -webkit-backdrop-filter: blur(22px) saturate(150%);
+            border: var(--glass-border);
+            border-radius: 22px 22px 0 0;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        @media (min-width: 640px) {
+            .modal-sheet {
+                border-radius: 22px;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+            flex-shrink: 0;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            padding: 16px 18px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-footer {
+            padding: 12px 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.65);
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        /* 表單欄位 */
+        .form-grid-top {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 560px) {
+            .form-grid-top {
+                grid-template-columns: 160px 1fr 140px;
+            }
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: var(--radius-control);
+            border: var(--glass-border);
+            background: rgba(255, 255, 255, 0.72);
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.18s ease, background-color 0.18s ease;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            background: rgba(255, 255, 255, 0.94);
+            border-color: var(--accent);
+        }
+
+        .field textarea {
+            resize: vertical;
+            min-height: 78px;
+            line-height: 1.55;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 560px) {
+            .pillars-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* 相片上傳區、封面選擇與焦點調整器 */
+        .photo-upload-box {
+            background: rgba(255, 255, 255, 0.45);
+            border: 1.5px dashed var(--accent);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .photo-upload-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .photo-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .photo-preview-item {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            background: rgba(0, 0, 0, 0.05);
+            transition: border-color 0.18s ease;
+        }
+
+        .photo-preview-item.is-cover {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-soft);
+        }
+
+        .photo-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-remove-btn {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(20, 20, 20, 0.7);
+            color: #fff;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-cover-btn {
+            position: absolute;
+            left: 4px;
+            bottom: 4px;
+            font-size: 0.66rem;
+            font-weight: 700;
+            padding: 3px 7px;
+            border-radius: 999px;
+            background: rgba(20, 28, 24, 0.58);
+            color: #fff;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            transition: all 0.18s ease;
+        }
+
+        .photo-cover-btn.active {
+            background: var(--accent);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .focal-adjuster {
+            background: rgba(255, 255, 255, 0.62);
+            border: var(--glass-border);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .focal-preview {
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .focal-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .focal-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .focal-controls input[type="range"] {
+            flex: 1;
+            accent-color: var(--accent);
+            padding: 0;
+            background: transparent;
+            border: none;
+        }
+
+        .focal-presets {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        /* 詳情頁 */
+        .detail-summary {
+            white-space: pre-wrap;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .detail-pillar-card {
+            background: rgba(255, 255, 255, 0.56);
+            border: var(--glass-border);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+
+        .detail-pillar-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .detail-pillar-body {
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            margin: 0;
+        }
+
+        .detail-photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        @media (min-width: 560px) {
+            .detail-photo-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .detail-photo-grid img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: zoom-in;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* 燈箱放大檢視 */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(12, 18, 15, 0.92);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Toast 訊息提示 */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 84px;
+            transform: translateX(-50%) translateY(16px);
+            z-index: 100;
+            background: rgba(24, 36, 30, 0.88);
+            color: #fff;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.22s ease;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 頂部磨砂導航列 -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">🌿</div>
+                <div class="brand-text">
+                    <h1>拾光日記</h1>
+                    <span>晨霧雨林 · 個人手帳</span>
+                </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="headerAddBtn">+ 寫日記</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 5 款晨霧雨林主題色切換列 -->
+        <section class="theme-switcher-row" id="themeSwitcherRow" aria-label="切換主題顏色">
+            <button type="button" class="theme-pill active" data-theme-id="rainforest">
+                <span class="theme-dot" style="background:linear-gradient(135deg,#3a634d,#8fb89f);"></span>
+                <span>🌿 晨霧雨林</span>
+            </button>
+            <button type="button" class="theme-pill" data-theme-id="slate">
+                <span class="theme-dot" style="background:linear-gradient(135deg,#496a7a,#9bb5c2);"></span>
+                <span>💧 霧藍石板</span>
+            </button>
+            <button type="button" class="theme-pill" data-theme-id="wood">
+                <span class="theme-dot" style="background:linear-gradient(135deg,#7c6352,#b59c87);"></span>
+                <span>🪵 暖木雨屋</span>
+            </button>
+            <button type="button" class="theme-pill" data-theme-id="dawn">
+                <span class="theme-dot" style="background:linear-gradient(135deg,#8f7a3e,#d8c488);"></span>
+                <span>✨ 晨曦微光</span>
+            </button>
+            <button type="button" class="theme-pill" data-theme-id="mica">
+                <span class="theme-dot" style="background:linear-gradient(135deg,#434d48,#aab5b0);"></span>
+                <span>🪨 雲母岩灰</span>
+            </button>
+        </section>
+
+        <!-- 排版切換器：方案 1 vs 方案 2 -->
+        <section class="layout-switcher-wrap" aria-label="卡片排版切換">
+            <span class="layout-switcher-label">卡片排版預覽</span>
+            <div class="segmented-toggle" role="tablist">
+                <button type="button" class="seg-btn" id="modeCompactBtn" role="tab" aria-selected="false">方案 1：緊湊貼頂</button>
+                <button type="button" class="seg-btn active" id="modeBannerBtn" role="tab" aria-selected="true">方案 2：下方橫圖</button>
+            </div>
+        </section>
+
+        <!-- 工具列：搜尋 / 心情篩選 / 備份 -->
+        <section class="toolbar-card" aria-label="搜尋與工具">
+            <div class="search-row">
+                <input type="search" class="search-input" id="searchInput" placeholder="搜尋標題、內容、標籤或五大生活格仔...">
+                <button type="button" class="btn btn-glass btn-sm" id="clearSearchBtn" style="display:none;">清除</button>
+            </div>
+            <div class="mood-filter-row" id="moodFilterRow"></div>
+            <div class="utility-row">
+                <span class="entry-count" id="entryCountLabel">共 0 篇日記</span>
+                <div class="backup-btns">
+                    <button type="button" class="btn btn-glass btn-sm" id="exportJsonBtn">匯出 JSON</button>
+                    <button type="button" class="btn btn-glass btn-sm" id="exportTxtBtn">匯出 TXT</button>
+                    <button type="button" class="btn btn-glass btn-sm" id="importJsonBtn">匯入 JSON</button>
+                    <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
+                </div>
+            </div>
+        </section>
+
+        <!-- 日記卡片清單 -->
+        <section class="entries-list" id="entriesList" aria-label="日記清單"></section>
+    </main>
+
+    <!-- 浮動新增按鈕 -->
+    <button type="button" class="fab" id="fabAddBtn" aria-label="寫新日記">+ 寫日記</button>
+
+    <!-- 編輯／新增日記 Modal（欄位順序：1.日期/標題/心情 → 2.標籤 → 3.隨筆內文 → 4.五大生活格仔 → 5.相片與封面設定） -->
+    <div class="modal-backdrop" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h2 id="editorModalTitle">寫新日記</h2>
+                <button type="button" class="modal-close" id="closeEditorBtn" aria-label="關閉">×</button>
+            </div>
+            <form class="modal-body" id="entryForm">
+                <!-- 1. 日期、標題、心情 -->
+                <div class="form-grid-top">
+                    <div class="field">
+                        <label for="entryDate">日期</label>
+                        <input type="date" id="entryDate" required>
+                    </div>
+                    <div class="field">
+                        <label for="entryTitle">標題</label>
+                        <input type="text" id="entryTitle" placeholder="例如：雨後清晨的散步">
+                    </div>
+                    <div class="field">
+                        <label for="entryMood">今日心情</label>
+                        <select id="entryMood">
+                            <option value="平靜">🌿 平靜</option>
+                            <option value="開心">☀️ 開心</option>
+                            <option value="感恩">🙏 感恩</option>
+                            <option value="充實">✨ 充實</option>
+                            <option value="思考">💭 思考</option>
+                            <option value="低落">🌧️ 低落</option>
+                            <option value="疲倦">🌙 疲倦</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 2. 標籤 -->
+                <div class="field">
+                    <label for="entryTags">標籤（以空格或逗號分隔，可留空）</label>
+                    <input type="text" id="entryTags" placeholder="例如：散步 咖啡 閱讀">
+                </div>
+
+                <!-- 3. 隨筆內文 / 今日總結 -->
+                <div class="field">
+                    <label for="entrySummary">隨筆內文 / 今日總結</label>
+                    <textarea id="entrySummary" rows="4" placeholder="記錄今天最想記住的片段、心情或總結..."></textarea>
+                </div>
+
+                <!-- 4. 五大生活格仔 -->
+                <div class="pillars-grid">
+                    <div class="field">
+                        <label for="pillarFamily">🏡 家庭</label>
+                        <textarea id="pillarFamily" rows="2" placeholder="家人相處、生活點滴..."></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="pillarCareer">💼 事業</label>
+                        <textarea id="pillarCareer" rows="2" placeholder="工作進度、學習啟發..."></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="pillarLove">💖 愛情</label>
+                        <textarea id="pillarLove" rows="2" placeholder="與伴侶的互動或感受..."></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="pillarHobbies">🎨 興趣</label>
+                        <textarea id="pillarHobbies" rows="2" placeholder="閱讀、運動、創作..."></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="pillarFriends">🤝 朋友</label>
+                        <textarea id="pillarFriends" rows="2" placeholder="聚會、對話、近況..."></textarea>
+                    </div>
+                </div>
+
+                <!-- 5. 相片上傳區 + 封面選擇 + 橫幅焦點位置調整器 -->
+                <div class="photo-upload-box">
+                    <div class="photo-upload-header">
+                        <span style="font-size:0.84rem;font-weight:700;">📷 相片附件（最多 6 張，點左下角可選封面）</span>
+                        <label class="btn btn-glass btn-sm" for="photoFileInput" style="cursor:pointer;">+ 選擇相片</label>
+                        <input type="file" id="photoFileInput" accept="image/*" multiple style="display:none;">
+                    </div>
+                    <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+
+                    <!-- 橫幅焦點位置調整器（有相片時顯示） -->
+                    <div class="focal-adjuster" id="focalAdjuster" style="display:none;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;font-weight:700;color:var(--text-muted);">
+                            <span>橫幅顯示位置（目前封面圖）</span>
+                            <span id="focalValueLabel">50%（置中）</span>
+                        </div>
+                        <div class="focal-preview">
+                            <img id="focalPreviewImg" alt="封面橫幅預覽">
+                        </div>
+                        <div class="focal-controls">
+                            <span style="font-size:0.72rem;color:var(--text-muted);">上</span>
+                            <input type="range" id="focalRangeInput" min="0" max="100" value="50">
+                            <span style="font-size:0.72rem;color:var(--text-muted);">下</span>
+                        </div>
+                        <div class="focal-presets">
+                            <button type="button" class="btn btn-glass btn-sm" data-focal="15">偏上 15%</button>
+                            <button type="button" class="btn btn-glass btn-sm" data-focal="50">置中 50%</button>
+                            <button type="button" class="btn btn-glass btn-sm" data-focal="85">偏下 85%</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-glass" id="cancelEditorBtn">取消</button>
+                <button type="button" class="btn btn-primary" id="saveEntryBtn">儲存日記</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 日記詳情 Modal -->
+    <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h2 id="detailModalTitle">日記詳情</h2>
+                <button type="button" class="modal-close" id="closeDetailBtn" aria-label="關閉">×</button>
+            </div>
+            <div class="modal-body" id="detailBody"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" id="deleteEntryBtn">刪除</button>
+                <button type="button" class="btn btn-primary" id="editEntryBtn">編輯</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 刪除確認 Modal（取代 confirm()） -->
+    <div class="modal-backdrop" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
+        <div class="modal-sheet" style="max-width:400px;">
+            <div class="modal-header">
+                <h2 id="deleteConfirmTitle">確認刪除日記</h2>
+                <button type="button" class="modal-close" id="closeDeleteConfirmBtn" aria-label="關閉">×</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin:0;font-size:0.9rem;color:var(--text-muted);">刪除後將無法復原呢篇日記，確定要刪除嗎？</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-glass" id="cancelDeleteBtn">取消</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">確定刪除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 匯入模式選擇 Modal -->
+    <div class="modal-backdrop" id="importModeModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+        <div class="modal-sheet" style="max-width:440px;">
+            <div class="modal-header">
+                <h2 id="importModalTitle">匯入 JSON 備份</h2>
+                <button type="button" class="modal-close" id="closeImportBtn" aria-label="關閉">×</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin:0;font-size:0.9rem;color:var(--text-muted);" id="importSummaryText">偵測到備份檔案。</p>
+                <p style="margin:0;font-size:0.86rem;">請選擇匯入方式：</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-glass" id="importMergeBtn">合併（保留現有）</button>
+                <button type="button" class="btn btn-primary" id="importReplaceBtn">覆蓋全部</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 燈箱放大預覽 -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="相片放大檢視">
+        <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="關閉放大檢視">×</button>
+        <img id="lightboxImg" alt="放大相片">
+    </div>
+
+    <!-- Toast 提示 -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // =========================================================
+            // 1. 常數與安全儲存層（支援 Gemini App Preview 沙盒）
+            // =========================================================
+            var STORAGE_KEY = 'shiguang_diary_entries_v1';
+            var LAYOUT_KEY = 'shiguang_layout_mode_v1';
+            var THEME_KEY = 'shiguang_theme_v1';
+            var MAX_PHOTOS = 6;
+            var MAX_IMAGE_DIM = 1280;
+            var JPEG_QUALITY = 0.82;
+
+            var memoryStorage = {};
+
+            function safeGetItem(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (err) {
+                    return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+                }
+            }
+
+            function safeSetItem(key, value) {
+                memoryStorage[key] = value;
+                try {
+                    window.localStorage.setItem(key, value);
+                    return true;
+                } catch (err) {
+                    return false;
+                }
+            }
+
+            // 只喺 HTTPS GitHub Pages 網域下註冊 Service Worker
+            function registerServiceWorkerSafely() {
+                try {
+                    if (
+                        window.location.protocol === 'https:' &&
+                        window.location.hostname.indexOf('github.io') !== -1 &&
+                        'serviceWorker' in navigator
+                    ) {
+                        window.addEventListener('load', function () {
+                            navigator.serviceWorker.register('/Diary/sw.js').catch(function () {});
+                        });
+                    }
+                } catch (err) {
+                    // 忽略預覽沙盒限制
+                }
+            }
+
+            var THEMES = {
+                'rainforest': { color: '#3a634d', label: '晨霧雨林' },
+                'slate':      { color: '#496a7a', label: '霧藍石板' },
+                'wood':       { color: '#7c6352', label: '暖木雨屋' },
+                'dawn':       { color: '#8f7a3e', label: '晨曦微光' },
+                'mica':       { color: '#434d48', label: '雲母岩灰' }
+            };
+
+            var MOOD_META = {
+                '平靜': '🌿',
+                '開心': '☀️',
+                '感恩': '🙏',
+                '充實': '✨',
+                '思考': '💭',
+                '低落': '🌧️',
+                '疲倦': '🌙'
+            };
+
+            var PILLARS = [
+                { key: 'family',  label: '家庭', icon: '🏡' },
+                { key: 'career',  label: '事業', icon: '💼' },
+                { key: 'love',    label: '愛情', icon: '💖' },
+                { key: 'hobbies', label: '興趣', icon: '🎨' },
+                { key: 'friends', label: '朋友', icon: '🤝' }
+            ];
+
+            // =========================================================
+            // 2. 狀態變數與工具函式
+            // =========================================================
+            var entries = [];
+            var layoutMode = 'banner';
+            var currentTheme = 'rainforest';
+            var searchQuery = '';
+            var moodFilter = '全部';
+
+            var editingId = null;
+            var detailId = null;
+            var draftPhotos = [];
+            var editingCoverIndex = 0;
+            var draftBannerPosY = 50;
+            var pendingImportEntries = null;
+            var toastTimer = null;
+
+            function $(id) {
+                return document.getElementById(id);
+            }
+
+            function escapeHtml(str) {
+                return String(str == null ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function getTodayStr() {
+                var d = new Date();
+                var y = d.getFullYear();
+                var m = String(d.getMonth() + 1).padStart(2, '0');
+                var day = String(d.getDate()).padStart(2, '0');
+                return y + '-' + m + '-' + day;
+            }
+
+            function showToast(msg) {
+                var el = $('toast');
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    el.classList.remove('show');
+                }, 2200);
+            }
+
+            // 取得安全嘅封面索引（舊日記無 coverIndex 會自動返回 0）
+            function getCoverIndex(entry) {
+                if (!entry || !Array.isArray(entry.photos) || entry.photos.length === 0) return 0;
+                var idx = Number(entry.coverIndex);
+                if (isNaN(idx) || idx < 0 || idx >= entry.photos.length) return 0;
+                return Math.floor(idx);
+            }
+
+            // 內嵌 SVG 示範圖（零外部 URL 依賴）
+            function makeDemoSvg(bgTop, bgBot, label) {
+                var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">'
+                    + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+                    + '<stop offset="0%" stop-color="' + bgTop + '"/>'
+                    + '<stop offset="100%" stop-color="' + bgBot + '"/>'
+                    + '</linearGradient></defs>'
+                    + '<rect width="800" height="500" fill="url(#g)"/>'
+                    + '<circle cx="170" cy="120" r="110" fill="rgba(255,255,255,0.22)"/>'
+                    + '<path d="M0 360 Q220 270 430 340 T800 300 L800 500 L0 500 Z" fill="rgba(33,51,41,0.24)"/>'
+                    + '<path d="M0 410 Q260 330 520 390 T800 360 L800 500 L0 500 Z" fill="rgba(33,51,41,0.34)"/>'
+                    + '<text x="400" y="255" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="600" fill="rgba(255,255,255,0.92)">' + label + '</text>'
+                    + '</svg>';
+                return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+            }
+
+            function loadDemoEntries() {
+                var demo = [
+                    {
+                        id: 'demo-1',
+                        date: getTodayStr(),
+                        title: '微雨中的清晨咖啡',
+                        mood: '平靜',
+                        summary: '早起泡了一杯手沖咖啡，聽着窗外細雨，替新一年寫下幾個溫柔又清晰的小目標。',
+                        family: '一家人一齊食早餐，氣氛輕鬆温暖。',
+                        career: '將手頭上的重點工作整理好清單，步調從容許多。',
+                        love: '',
+                        hobbies: '試玩新版日記 App 的自選封面功能與 5 款晨霧主題。',
+                        friends: '',
+                        tags: ['清晨', '咖啡', '雨天'],
+                        photos: [
+                            makeDemoSvg('#6e9c84', '#2f5240', '封面 1：晨霧雨林'),
+                            makeDemoSvg('#6f8f9e', '#3a5663', '封面 2：雨後石板路'),
+                            makeDemoSvg('#a88f75', '#5d4a3a', '封面 3：暖木雨屋')
+                        ],
+                        coverIndex: 0,
+                        bannerPosY: 50
+                    },
+                    {
+                        id: 'demo-2',
+                        date: '2026-12-31',
+                        title: '歲末靜思（無總結排版示範）',
+                        mood: '感恩',
+                        summary: '',
+                        family: '好好陪伴家人，珍惜每一次團聚。',
+                        career: '今年完成不少挑戰，感恩一路幫忙的同事。',
+                        love: '謝謝對方一直以來的支持與體諒。',
+                        hobbies: '',
+                        friends: '收到老友的問候訊息，簡單分享近況。',
+                        tags: ['年尾', '感恩'],
+                        photos: [
+                            makeDemoSvg('#6f8f9e', '#3a5663', '雨後石板路'),
+                            makeDemoSvg('#c2b17a', '#6e5e30', '晨曦微光')
+                        ],
+                        coverIndex: 1,
+                        bannerPosY: 35
+                    }
+                ];
+                entries = demo;
+                saveEntries();
+                renderList();
+                showToast('已載入示範日記');
+            }
+
+            // =========================================================
+            // 3. 主題、排版與資料存取
+            // =========================================================
+            function applyTheme(themeId, shouldSave) {
+                if (!THEMES[themeId]) themeId = 'rainforest';
+                currentTheme = themeId;
+                document.documentElement.setAttribute('data-theme', themeId);
+
+                var meta = $('metaThemeColor');
+                if (meta) meta.setAttribute('content', THEMES[themeId].color);
+
+                var row = $('themeSwitcherRow');
+                if (row) {
+                    var pills = row.querySelectorAll('.theme-pill');
+                    for (var i = 0; i < pills.length; i++) {
+                        pills[i].classList.toggle('active', pills[i].getAttribute('data-theme-id') === themeId);
+                    }
+                }
+                if (shouldSave) safeSetItem(THEME_KEY, themeId);
+            }
+
+            function loadTheme() {
+                var saved = safeGetItem(THEME_KEY);
+                applyTheme(saved && THEMES[saved] ? saved : 'rainforest', false);
+            }
+
+            function setLayoutMode(mode) {
+                layoutMode = mode === 'compact' ? 'compact' : 'banner';
+                safeSetItem(LAYOUT_KEY, layoutMode);
+                $('modeCompactBtn').classList.toggle('active', layoutMode === 'compact');
+                $('modeCompactBtn').setAttribute('aria-selected', String(layoutMode === 'compact'));
+                $('modeBannerBtn').classList.toggle('active', layoutMode === 'banner');
+                $('modeBannerBtn').setAttribute('aria-selected', String(layoutMode === 'banner'));
+                renderList();
+            }
+
+            function loadLayoutMode() {
+                var saved = safeGetItem(LAYOUT_KEY);
+                layoutMode = saved === 'compact' ? 'compact' : 'banner';
+                $('modeCompactBtn').classList.toggle('active', layoutMode === 'compact');
+                $('modeBannerBtn').classList.toggle('active', layoutMode === 'banner');
+            }
+
+            function normalizeEntry(raw) {
+                if (!raw || typeof raw !== 'object') return null;
+                var photos = Array.isArray(raw.photos) ? raw.photos.filter(Boolean).slice(0, MAX_PHOTOS) : [];
+                var pos = Number(raw.bannerPosY);
+                if (isNaN(pos)) pos = 50;
+                pos = Math.max(0, Math.min(100, Math.round(pos)));
+
+                var cIdx = Number(raw.coverIndex);
+                if (isNaN(cIdx) || cIdx < 0 || cIdx >= photos.length) cIdx = 0;
+                cIdx = Math.floor(cIdx);
+
+                return {
+                    id: raw.id ? String(raw.id) : 'e-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                    date: raw.date ? String(raw.date) : getTodayStr(),
+                    title: raw.title ? String(raw.title) : '',
+                    mood: raw.mood && MOOD_META[raw.mood] ? raw.mood : '平靜',
+                    summary: raw.summary ? String(raw.summary) : (raw.content ? String(raw.content) : ''),
+                    family: raw.family ? String(raw.family) : '',
+                    career: raw.career ? String(raw.career) : '',
+                    love: raw.love ? String(raw.love) : '',
+                    hobbies: raw.hobbies ? String(raw.hobbies) : '',
+                    friends: raw.friends ? String(raw.friends) : '',
+                    tags: Array.isArray(raw.tags) ? raw.tags.map(String).filter(Boolean) : [],
+                    photos: photos,
+                    coverIndex: cIdx,
+                    bannerPosY: pos
+                };
+            }
+
+            function loadEntries() {
+                var rawStr = safeGetItem(STORAGE_KEY);
+                if (!rawStr) {
+                    entries = [];
+                    return;
+                }
+                try {
+                    var parsed = JSON.parse(rawStr);
+                    entries = Array.isArray(parsed) ? parsed.map(normalizeEntry).filter(Boolean) : [];
+                } catch (err) {
+                    entries = [];
+                }
+            }
+
+            function saveEntries() {
+                var ok = safeSetItem(STORAGE_KEY, JSON.stringify(entries));
+                if (!ok) showToast('已暫存於目前頁面（受瀏覽器或空間限制）');
+            }
+
+            function sortEntries(list) {
+                return list.slice().sort(function (a, b) {
+                    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+                    return a.id < b.id ? 1 : -1;
+                });
+            }
+
+            // =========================================================
+            // 4. 渲染清單與篩選列
+            // =========================================================
+            function renderMoodFilters() {
+                var row = $('moodFilterRow');
+                var moods = ['全部'].concat(Object.keys(MOOD_META));
+                row.innerHTML = moods.map(function (m) {
+                    var icon = m === '全部' ? '🫧' : MOOD_META[m];
+                    var active = moodFilter === m ? 'active' : '';
+                    return '<button type="button" class="filter-chip ' + active + '" data-mood="' + escapeHtml(m) + '">'
+                        + icon + ' ' + escapeHtml(m) + '</button>';
+                }).join('');
+
+                var chips = row.querySelectorAll('.filter-chip');
+                for (var i = 0; i < chips.length; i++) {
+                    chips[i].addEventListener('click', function () {
+                        moodFilter = this.getAttribute('data-mood');
+                        renderMoodFilters();
+                        renderList();
+                    });
+                }
+            }
+
+            function getFilteredEntries() {
+                var q = searchQuery.trim().toLowerCase();
+                return sortEntries(entries).filter(function (e) {
+                    if (moodFilter !== '全部' && e.mood !== moodFilter) return false;
+                    if (!q) return true;
+                    var hay = [
+                        e.date, e.title, e.mood, e.summary,
+                        e.family, e.career, e.love, e.hobbies, e.friends,
+                        (e.tags || []).join(' ')
+                    ].join(' ').toLowerCase();
+                    return hay.indexOf(q) !== -1;
+                });
+            }
+
+            function renderMiniPillarsHtml(entry) {
+                var filled = PILLARS.filter(function (p) {
+                    return entry[p.key] && entry[p.key].trim().length > 0;
+                });
+                if (!filled.length) return '';
+                return '<div class="mini-pillars">' + filled.map(function (p) {
+                    return '<div class="mini-pillar">'
+                        + '<span class="mini-pillar-label">' + p.icon + ' ' + escapeHtml(p.label) + '</span>'
+                        + '<span class="mini-pillar-text">' + escapeHtml(entry[p.key].trim()) + '</span>'
+                        + '</div>';
+                }).join('') + '</div>';
+            }
+
+            function renderTagsHtml(entry) {
+                if (!entry.tags || !entry.tags.length) return '';
+                return '<div class="tags-row">' + entry.tags.map(function (t) {
+                    return '<span class="tag-pill">#' + escapeHtml(t) + '</span>';
+                }).join('') + '</div>';
+            }
+
+            function renderList() {
+                var listEl = $('entriesList');
+                var filtered = getFilteredEntries();
+                $('entryCountLabel').textContent = '共 ' + filtered.length + ' 篇日記';
+
+                if (!filtered.length) {
+                    listEl.innerHTML = '<div class="empty-state">'
+                        + '<div style="font-size:2rem;">🌫️</div>'
+                        + '<p>' + (entries.length ? '找不到符合條件的日記' : '還未有任何日記，寫下第一篇，或載入示範日記預覽效果！') + '</p>'
+                        + '<div class="empty-actions">'
+                        +   '<button type="button" class="btn btn-primary btn-sm" id="emptyAddBtn">+ 寫新日記</button>'
+                        +   (!entries.length ? '<button type="button" class="btn btn-glass btn-sm" id="loadDemoBtn">載入示範日記</button>' : '')
+                        + '</div>'
+                        + '</div>';
+                    var emptyBtn = $('emptyAddBtn');
+                    if (emptyBtn) emptyBtn.addEventListener('click', function () { openEditor(null); });
+                    var demoBtn = $('loadDemoBtn');
+                    if (demoBtn) demoBtn.addEventListener('click', loadDemoEntries);
+                    return;
+                }
+
+                listEl.innerHTML = filtered.map(function (e) {
+                    var moodIcon = MOOD_META[e.mood] || '🌿';
+                    var titleText = e.title ? escapeHtml(e.title) : '無標題日記';
+                    var hasSummary = Boolean(e.summary && e.summary.trim());
+                    var hasPhotos = Boolean(e.photos && e.photos.length > 0);
+                    var coverIdx = getCoverIndex(e);
+                    var coverSrc = hasPhotos ? e.photos[coverIdx] : '';
+                    var posY = (typeof e.bannerPosY === 'number' && !isNaN(e.bannerPosY)) ? e.bannerPosY : 50;
+
+                    var headerHtml = '<div class="card-meta">'
+                        + '<span class="card-date">' + escapeHtml(e.date) + '</span>'
+                        + '<span class="mood-badge">' + moodIcon + ' ' + escapeHtml(e.mood) + '</span>'
+                        + '</div>';
+
+                    if (layoutMode === 'compact') {
+                        var thumbClass = hasSummary ? 'size-lg' : 'size-sm';
+                        var thumbHtml = hasPhotos
+                            ? '<div class="compact-thumb-wrap ' + thumbClass + '">'
+                              + '<img src="' + coverSrc + '" alt="日記封面" style="object-position:center ' + posY + '%;">'
+                              + '<span class="photo-count-pill">📷 ' + e.photos.length + '</span>'
+                              + '</div>'
+                            : '';
+
+                        return '<article class="entry-card" data-id="' + escapeHtml(e.id) + '">'
+                            + headerHtml
+                            + '<div class="compact-head">'
+                            +   '<div class="compact-text">'
+                            +     '<h3 class="card-title">' + titleText + '</h3>'
+                            +     (hasSummary ? '<p class="card-summary">' + escapeHtml(e.summary.trim()) + '</p>' : '')
+                            +   '</div>'
+                            +   thumbHtml
+                            + '</div>'
+                            + renderMiniPillarsHtml(e)
+                            + renderTagsHtml(e)
+                            + '</article>';
+                    }
+
+                    // 方案 2：下方橫圖
+                    var bannerHtml = hasPhotos
+                        ? '<div class="card-banner">'
+                          + '<img src="' + coverSrc + '" alt="日記封面" style="object-position:center ' + posY + '%;">'
+                          + '<span class="photo-count-pill">📷 ' + e.photos.length + '</span>'
+                          + '</div>'
+                        : '';
+
+                    return '<article class="entry-card" data-id="' + escapeHtml(e.id) + '">'
+                        + headerHtml
+                        + '<h3 class="card-title">' + titleText + '</h3>'
+                        + (hasSummary ? '<p class="card-summary">' + escapeHtml(e.summary.trim()) + '</p>' : '')
+                        + renderMiniPillarsHtml(e)
+                        + bannerHtml
+                        + renderTagsHtml(e)
+                        + '</article>';
+                }).join('');
+
+                var cards = listEl.querySelectorAll('.entry-card');
+                for (var i = 0; i < cards.length; i++) {
+                    cards[i].addEventListener('click', function () {
+                        openDetail(this.getAttribute('data-id'));
+                    });
+                }
+            }
+
+            // =========================================================
+            // 5. 相片壓縮、封面選擇與焦點調整器
+            // =========================================================
+            function compressImageFile(file) {
+                return new Promise(function (resolve, reject) {
+                    var reader = new FileReader();
+                    reader.onerror = function () { reject(new Error('讀取圖片失敗')); };
+                    reader.onload = function (ev) {
+                        var img = new Image();
+                        img.onerror = function () { reject(new Error('載入圖片失敗')); };
+                        img.onload = function () {
+                            var w = img.width;
+                            var h = img.height;
+                            if (w > MAX_IMAGE_DIM || h > MAX_IMAGE_DIM) {
+                                if (w >= h) {
+                                    h = Math.round(h * (MAX_IMAGE_DIM / w));
+                                    w = MAX_IMAGE_DIM;
+                                } else {
+                                    w = Math.round(w * (MAX_IMAGE_DIM / h));
+                                    h = MAX_IMAGE_DIM;
+                                }
+                            }
+                            var canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            var ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, w, h);
+                            resolve(canvas.toDataURL('image/jpeg', JPEG_QUALITY));
+                        };
+                        img.src = ev.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            function clampEditingCoverIndex() {
+                if (!draftPhotos.length) {
+                    editingCoverIndex = 0;
+                    return;
+                }
+                if (editingCoverIndex < 0 || editingCoverIndex >= draftPhotos.length) {
+                    editingCoverIndex = 0;
+                }
+            }
+
+            function updateFocalUI() {
+                var adjuster = $('focalAdjuster');
+                if (!draftPhotos.length) {
+                    adjuster.style.display = 'none';
+                    return;
+                }
+                clampEditingCoverIndex();
+                adjuster.style.display = 'flex';
+                $('focalPreviewImg').src = draftPhotos[editingCoverIndex];
+                $('focalPreviewImg').style.objectPosition = 'center ' + draftBannerPosY + '%';
+                $('focalRangeInput').value = String(draftBannerPosY);
+                var hint = draftBannerPosY <= 25 ? '偏上' : (draftBannerPosY >= 75 ? '偏下' : '置中');
+                $('focalValueLabel').textContent = draftBannerPosY + '%（' + hint + '）';
+            }
+
+            function renderPhotoPreviews() {
+                clampEditingCoverIndex();
+                var grid = $('photoPreviewGrid');
+                grid.innerHTML = draftPhotos.map(function (src, idx) {
+                    var isCover = idx === editingCoverIndex;
+                    return '<div class="photo-preview-item ' + (isCover ? 'is-cover' : '') + '">'
+                        + '<img src="' + src + '" alt="預覽相片">'
+                        + '<button type="button" class="photo-remove-btn" data-remove-idx="' + idx + '" aria-label="移除相片">×</button>'
+                        + '<button type="button" class="photo-cover-btn ' + (isCover ? 'active' : '') + '" data-cover-idx="' + idx + '">'
+                        + (isCover ? '★ 封面' : '設為封面')
+                        + '</button>'
+                        + '</div>';
+                }).join('');
+
+                // 設為封面事件
+                var coverBtns = grid.querySelectorAll('[data-cover-idx]');
+                for (var i = 0; i < coverBtns.length; i++) {
+                    coverBtns[i].addEventListener('click', function () {
+                        editingCoverIndex = Number(this.getAttribute('data-cover-idx'));
+                        renderPhotoPreviews();
+                        showToast('已更新封面相片');
+                    });
+                }
+
+                // 移除相片事件（自動調整 editingCoverIndex）
+                var removeBtns = grid.querySelectorAll('[data-remove-idx]');
+                for (var j = 0; j < removeBtns.length; j++) {
+                    removeBtns[j].addEventListener('click', function () {
+                        var removeIdx = Number(this.getAttribute('data-remove-idx'));
+                        draftPhotos.splice(removeIdx, 1);
+                        if (!draftPhotos.length) {
+                            editingCoverIndex = 0;
+                        } else if (removeIdx < editingCoverIndex) {
+                            editingCoverIndex -= 1;
+                        } else if (removeIdx === editingCoverIndex) {
+                            editingCoverIndex = 0;
+                        }
+                        if (editingCoverIndex >= draftPhotos.length) {
+                            editingCoverIndex = Math.max(0, draftPhotos.length - 1);
+                        }
+                        renderPhotoPreviews();
+                    });
+                }
+
+                updateFocalUI();
+            }
+
+            // =========================================================
+            // 6. 編輯、詳情、刪除確認、燈箱 Modal
+            // =========================================================
+            function openEditor(id) {
+                editingId = id;
+                var entry = id ? entries.find(function (item) { return item.id === id; }) : null;
+
+                $('editorModalTitle').textContent = entry ? '編輯日記' : '寫新日記';
+                $('entryDate').value = entry ? entry.date : getTodayStr();
+                $('entryTitle').value = entry ? entry.title : '';
+                $('entryMood').value = entry ? entry.mood : '平靜';
+                $('entryTags').value = entry && entry.tags ? entry.tags.join(' ') : '';
+                $('entrySummary').value = entry ? entry.summary : '';
+                $('pillarFamily').value = entry ? entry.family : '';
+                $('pillarCareer').value = entry ? entry.career : '';
+                $('pillarLove').value = entry ? entry.love : '';
+                $('pillarHobbies').value = entry ? entry.hobbies : '';
+                $('pillarFriends').value = entry ? entry.friends : '';
+
+                draftPhotos = entry && entry.photos ? entry.photos.slice() : [];
+                editingCoverIndex = entry ? getCoverIndex(entry) : 0;
+                draftBannerPosY = entry && typeof entry.bannerPosY === 'number' ? entry.bannerPosY : 50;
+                renderPhotoPreviews();
+
+                $('editorModal').classList.add('open');
+            }
+
+            function closeEditor() {
+                $('editorModal').classList.remove('open');
+                editingId = null;
+            }
+
+            function handleSaveEntry() {
+                var dateVal = $('entryDate').value || getTodayStr();
+                var rawTags = $('entryTags').value.trim();
+                var tags = rawTags
+                    ? rawTags.split(/[\s,，、#]+/).map(function (t) { return t.trim(); }).filter(Boolean)
+                    : [];
+
+                clampEditingCoverIndex();
+
+                var newEntry = {
+                    id: editingId || ('e-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+                    date: dateVal,
+                    title: $('entryTitle').value.trim(),
+                    mood: $('entryMood').value,
+                    tags: tags,
+                    summary: $('entrySummary').value.trim(),
+                    family: $('pillarFamily').value.trim(),
+                    career: $('pillarCareer').value.trim(),
+                    love: $('pillarLove').value.trim(),
+                    hobbies: $('pillarHobbies').value.trim(),
+                    friends: $('pillarFriends').value.trim(),
+                    photos: draftPhotos.slice(0, MAX_PHOTOS),
+                    coverIndex: editingCoverIndex,
+                    bannerPosY: draftBannerPosY
+                };
+
+                if (editingId) {
+                    var idx = entries.findIndex(function (x) { return x.id === editingId; });
+                    if (idx !== -1) entries[idx] = newEntry;
+                    else entries.unshift(newEntry);
+                    showToast('已更新日記');
+                } else {
+                    entries.unshift(newEntry);
+                    showToast('已儲存新日記');
+                }
+
+                saveEntries();
+                closeEditor();
+                renderList();
+            }
+
+            function openDetail(id) {
+                var entry = entries.find(function (x) { return x.id === id; });
+                if (!entry) return;
+                detailId = id;
+                $('detailModalTitle').textContent = entry.title || '無標題日記';
+
+                var moodIcon = MOOD_META[entry.mood] || '🌿';
+                var html = '<div class="card-meta">'
+                    + '<span class="card-date">' + escapeHtml(entry.date) + '</span>'
+                    + '<span class="mood-badge">' + moodIcon + ' ' + escapeHtml(entry.mood) + '</span>'
+                    + '</div>';
+
+                if (entry.summary && entry.summary.trim()) {
+                    html += '<p class="detail-summary">' + escapeHtml(entry.summary.trim()) + '</p>';
+                }
+
+                PILLARS.forEach(function (p) {
+                    if (entry[p.key] && entry[p.key].trim()) {
+                        html += '<div class="detail-pillar-card">'
+                            + '<div class="detail-pillar-title">' + p.icon + ' ' + escapeHtml(p.label) + '</div>'
+                            + '<p class="detail-pillar-body">' + escapeHtml(entry[p.key].trim()) + '</p>'
+                            + '</div>';
+                    }
+                });
+
+                if (entry.photos && entry.photos.length) {
+                    html += '<div class="detail-photo-grid">'
+                        + entry.photos.map(function (src) {
+                            return '<img src="' + src + '" alt="日記相片" class="zoomable-photo">';
+                        }).join('')
+                        + '</div>';
+                }
+
+                html += renderTagsHtml(entry);
+
+                $('detailBody').innerHTML = html;
+                var imgs = $('detailBody').querySelectorAll('.zoomable-photo');
+                for (var i = 0; i < imgs.length; i++) {
+                    imgs[i].addEventListener('click', function () {
+                        openLightbox(this.src);
+                    });
+                }
+
+                $('detailModal').classList.add('open');
+            }
+
+            function closeDetail() {
+                $('detailModal').classList.remove('open');
+                detailId = null;
+            }
+
+            function openLightbox(src) {
+                $('lightboxImg').src = src;
+                $('lightbox').classList.add('open');
+            }
+
+            function closeLightbox() {
+                $('lightbox').classList.remove('open');
+                $('lightboxImg').src = '';
+            }
+
+            // =========================================================
+            // 7. 匯出／匯入 JSON（含 coverIndex & bannerPosY）& TXT
+            // =========================================================
+            function triggerDownload(filename, content, mime) {
+                var blob = new Blob([content], { type: mime });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            }
+
+            function exportJSON() {
+                var data = sortEntries(entries);
+                var name = '拾光日記_備份_' + getTodayStr() + '.json';
+                triggerDownload(name, JSON.stringify(data, null, 2), 'application/json;charset=utf-8');
+                showToast('已匯出 JSON 備份');
+            }
+
+            function exportTXT() {
+                var lines = [];
+                sortEntries(entries).forEach(function (e) {
+                    lines.push('========================================');
+                    lines.push('日期：' + e.date + '  心情：' + e.mood);
+                    if (e.title) lines.push('標題：' + e.title);
+                    if (e.tags && e.tags.length) lines.push('標籤：' + e.tags.map(function (t) { return '#' + t; }).join(' '));
+                    if (e.summary) lines.push('\n' + e.summary);
+                    PILLARS.forEach(function (p) {
+                        if (e[p.key]) lines.push('\n[' + p.label + ']\n' + e[p.key]);
+                    });
+                    if (e.photos && e.photos.length) lines.push('\n（附相片 ' + e.photos.length + ' 張）');
+                    lines.push('');
+                });
+                var name = '拾光日記_文字備份_' + getTodayStr() + '.txt';
+                triggerDownload(name, lines.join('\n'), 'text/plain;charset=utf-8');
+                showToast('已匯出 TXT 文字檔');
+            }
+
+            function applyImport(mode) {
+                if (!pendingImportEntries) return;
+                if (mode === 'replace') {
+                    entries = pendingImportEntries.slice();
+                } else {
+                    var map = {};
+                    entries.forEach(function (e) { map[e.id] = e; });
+                    pendingImportEntries.forEach(function (e) { map[e.id] = e; });
+                    entries = Object.keys(map).map(function (k) { return map[k]; });
+                }
+                saveEntries();
+                renderList();
+                pendingImportEntries = null;
+                $('importModeModal').classList.remove('open');
+                showToast('匯入完成');
+            }
+
+            // =========================================================
+            // 8. 綁定事件與啟動
+            // =========================================================
+            function bindEvents() {
+                // 主題切換
+                var pills = $('themeSwitcherRow').querySelectorAll('.theme-pill');
+                for (var i = 0; i < pills.length; i++) {
+                    pills[i].addEventListener('click', function () {
+                        var id = this.getAttribute('data-theme-id');
+                        applyTheme(id, true);
+                        showToast('已切換至「' + THEMES[id].label + '」');
+                    });
+                }
+
+                // 排版切換
+                $('modeCompactBtn').addEventListener('click', function () { setLayoutMode('compact'); });
+                $('modeBannerBtn').addEventListener('click', function () { setLayoutMode('banner'); });
+
+                // 搜尋
+                $('searchInput').addEventListener('input', function () {
+                    searchQuery = this.value;
+                    $('clearSearchBtn').style.display = searchQuery ? 'inline-flex' : 'none';
+                    renderList();
+                });
+                $('clearSearchBtn').addEventListener('click', function () {
+                    searchQuery = '';
+                    $('searchInput').value = '';
+                    this.style.display = 'none';
+                    renderList();
+                });
+
+                // 新增按鈕
+                $('headerAddBtn').addEventListener('click', function () { openEditor(null); });
+                $('fabAddBtn').addEventListener('click', function () { openEditor(null); });
+
+                // 編輯 Modal
+                $('closeEditorBtn').addEventListener('click', closeEditor);
+                $('cancelEditorBtn').addEventListener('click', closeEditor);
+                $('saveEntryBtn').addEventListener('click', handleSaveEntry);
+                $('editorModal').addEventListener('click', function (ev) {
+                    if (ev.target === this) closeEditor();
+                });
+
+                // 相片上傳
+                $('photoFileInput').addEventListener('change', function () {
+                    var files = Array.prototype.slice.call(this.files || []);
+                    this.value = '';
+                    if (!files.length) return;
+                    var remain = MAX_PHOTOS - draftPhotos.length;
+                    if (remain <= 0) {
+                        showToast('每篇最多上載 ' + MAX_PHOTOS + ' 張相片');
+                        return;
+                    }
+                    var toProcess = files.slice(0, remain);
+                    Promise.all(toProcess.map(compressImageFile)).then(function (dataUrls) {
+                        draftPhotos = draftPhotos.concat(dataUrls);
+                        renderPhotoPreviews();
+                        showToast('已加入 ' + dataUrls.length + ' 張相片');
+                    }).catch(function () {
+                        showToast('部分相片無法讀取');
+                    });
+                });
+
+                // 橫幅焦點位置滑桿與預設鍵
+                $('focalRangeInput').addEventListener('input', function () {
+                    draftBannerPosY = Number(this.value);
+                    updateFocalUI();
+                });
+                var presetBtns = document.querySelectorAll('[data-focal]');
+                for (var j = 0; j < presetBtns.length; j++) {
+                    presetBtns[j].addEventListener('click', function () {
+                        draftBannerPosY = Number(this.getAttribute('data-focal'));
+                        updateFocalUI();
+                    });
+                }
+
+                // 詳情 Modal
+                $('closeDetailBtn').addEventListener('click', closeDetail);
+                $('detailModal').addEventListener('click', function (ev) {
+                    if (ev.target === this) closeDetail();
+                });
+                $('editEntryBtn').addEventListener('click', function () {
+                    var id = detailId;
+                    closeDetail();
+                    if (id) openEditor(id);
+                });
+                $('deleteEntryBtn').addEventListener('click', function () {
+                    if (!detailId) return;
+                    $('deleteConfirmModal').classList.add('open');
+                });
+
+                // 刪除確認 Modal
+                $('closeDeleteConfirmBtn').addEventListener('click', function () {
+                    $('deleteConfirmModal').classList.remove('open');
+                });
+                $('cancelDeleteBtn').addEventListener('click', function () {
+                    $('deleteConfirmModal').classList.remove('open');
+                });
+                $('confirmDeleteBtn').addEventListener('click', function () {
+                    if (!detailId) return;
+                    entries = entries.filter(function (x) { return x.id !== detailId; });
+                    saveEntries();
+                    $('deleteConfirmModal').classList.remove('open');
+                    closeDetail();
+                    renderList();
+                    showToast('已刪除日記');
+                });
+
+                // 燈箱
+                $('closeLightboxBtn').addEventListener('click', closeLightbox);
+                $('lightbox').addEventListener('click', function (ev) {
+                    if (ev.target === this) closeLightbox();
+                });
+
+                // 匯出／匯入
+                $('exportJsonBtn').addEventListener('click', exportJSON);
+                $('exportTxtBtn').addEventListener('click', exportTXT);
+                $('importJsonBtn').addEventListener('click', function () {
+                    $('importFileInput').click();
+                });
+                $('importFileInput').addEventListener('change', function () {
+                    var file = this.files && this.files[0];
+                    this.value = '';
+                    if (!file) return;
+                    var reader = new FileReader();
+                    reader.onload = function (ev) {
+                        try {
+                            var parsed = JSON.parse(ev.target.result);
+                            if (!Array.isArray(parsed)) throw new Error('格式不符');
+                            pendingImportEntries = parsed.map(normalizeEntry).filter(Boolean);
+                            $('importSummaryText').textContent = '偵測到 ' + pendingImportEntries.length + ' 篇日記備份。';
+                            $('importModeModal').classList.add('open');
+                        } catch (err) {
+                            showToast('JSON 格式不正確');
+                        }
+                    };
+                    reader.readAsText(file);
+                });
+                $('closeImportBtn').addEventListener('click', function () {
+                    pendingImportEntries = null;
+                    $('importModeModal').classList.remove('open');
+                });
+                $('importMergeBtn').addEventListener('click', function () { applyImport('merge'); });
+                $('importReplaceBtn').addEventListener('click', function () { applyImport('replace'); });
+            }
+
+            function init() {
+                registerServiceWorkerSafely();
+                loadTheme();
+                loadLayoutMode();
+                loadEntries();
+                renderMoodFilters();
+                bindEvents();
+                renderList();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
