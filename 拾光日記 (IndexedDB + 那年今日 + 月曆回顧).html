@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#dce8e2" />
+  <title>拾光日記</title>
+  <!-- PWA & iOS Icon -->
+  <link rel="manifest" href="/Diary/manifest.json" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <style>
+    /* =====================================================================
+       拾光日記 — 5-Theme Misty Rainforest Glassmorphism Design Tokens
+       Zero external CDN dependencies, 100% inline CSS
+    ===================================================================== */
+    :root {
+      /* Default: 晨霧雨林 (mist) */
+      --bg-grad-a: #e8f0ec;
+      --bg-grad-b: #d6e4dd;
+      --bg-grad-c: #c9dad3;
+      --spot-1: rgba(255, 255, 255, 0.72);
+      --spot-2: rgba(164, 201, 184, 0.45);
+      --spot-3: rgba(196, 219, 209, 0.50);
+      --accent: #3d6b59;
+      --accent-soft: rgba(61, 107, 89, 0.14);
+      --accent-strong: #2d5143;
+      --text-main: #23332d;
+      --text-sub: #536960;
+      --text-muted: #758a82;
+      --glass-bg: rgba(255, 255, 255, 0.52);
+      --glass-bg-strong: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.74);
+      --glass-shadow: 0 10px 30px rgba(34, 58, 49, 0.08);
+      --glass-shadow-sm: 0 4px 14px rgba(34, 58, 49, 0.06);
+      --danger: #b94a48;
+      --danger-soft: rgba(185, 74, 72, 0.12);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+      --font: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    }
+
+    body[data-theme="slate"] {
+      /* 霧藍石板 */
+      --bg-grad-a: #e8eef4;
+      --bg-grad-b: #d5e0ec;
+      --bg-grad-c: #c6d4e3;
+      --spot-1: rgba(255, 255, 255, 0.74);
+      --spot-2: rgba(152, 180, 212, 0.42);
+      --spot-3: rgba(186, 206, 226, 0.48);
+      --accent: #3f5d7d;
+      --accent-soft: rgba(63, 93, 125, 0.14);
+      --accent-strong: #2d445d;
+      --text-main: #22303e;
+      --text-sub: #4f6375;
+      --text-muted: #708394;
+    }
+
+    body[data-theme="wood"] {
+      /* 暖木雨屋 */
+      --bg-grad-a: #f2ece4;
+      --bg-grad-b: #e4d9cb;
+      --bg-grad-c: #d6c7b6;
+      --spot-1: rgba(255, 250, 244, 0.74);
+      --spot-2: rgba(206, 179, 150, 0.40);
+      --spot-3: rgba(224, 205, 186, 0.48);
+      --accent: #7a583f;
+      --accent-soft: rgba(122, 88, 63, 0.14);
+      --accent-strong: #5c412d;
+      --text-main: #33271e;
+      --text-sub: #665344;
+      --text-muted: #8a7566;
+    }
+
+    body[data-theme="dawn"] {
+      /* 晨曦微光 */
+      --bg-grad-a: #f5eee9;
+      --bg-grad-b: #e9e0e5;
+      --bg-grad-c: #dcd4e0;
+      --spot-1: rgba(255, 252, 248, 0.78);
+      --spot-2: rgba(226, 192, 182, 0.42);
+      --spot-3: rgba(203, 196, 222, 0.44);
+      --accent: #7d5669;
+      --accent-soft: rgba(125, 86, 105, 0.14);
+      --accent-strong: #5e3e4e;
+      --text-main: #33252c;
+      --text-sub: #66505b;
+      --text-muted: #88727d;
+    }
+
+    body[data-theme="mica"] {
+      /* 雲母岩灰 */
+      --bg-grad-a: #edf0f1;
+      --bg-grad-b: #dde2e4;
+      --bg-grad-c: #cfd5d8;
+      --spot-1: rgba(255, 255, 255, 0.75);
+      --spot-2: rgba(182, 190, 196, 0.42);
+      --spot-3: rgba(208, 214, 218, 0.48);
+      --accent: #4c5861;
+      --accent-soft: rgba(76, 88, 97, 0.13);
+      --accent-strong: #343d44;
+      --text-main: #252b30;
+      --text-sub: #545f68;
+      --text-muted: #76818a;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font);
+      color: var(--text-main);
+      background-color: var(--bg-grad-b);
+      overflow-x: hidden;
+    }
+
+    /* Fixed multi-layer misty forest background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(60% 45% at 14% 12%, var(--spot-1) 0%, transparent 70%),
+        radial-gradient(50% 48% at 88% 18%, var(--spot-2) 0%, transparent 68%),
+        radial-gradient(58% 52% at 72% 85%, var(--spot-3) 0%, transparent 72%),
+        radial-gradient(45% 40% at 22% 80%, var(--spot-1) 0%, transparent 70%),
+        linear-gradient(150deg, var(--bg-grad-a) 0%, var(--bg-grad-b) 52%, var(--bg-grad-c) 100%);
+      pointer-events: none;
+    }
+
+    .app-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 14px 104px;
+    }
+
+    /* Glass utility */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .glass-sm {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px) saturate(135%);
+      -webkit-backdrop-filter: blur(14px) saturate(135%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-sm);
+    }
+
+    /* Header */
+    .header-card {
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    /* Theme switcher */
+    .theme-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .theme-dot {
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius-pill);
+      padding: 4px 9px;
+      font-size: 11px;
+      cursor: pointer;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.45);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-dot:hover { transform: translateY(-1px); }
+    .theme-dot.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Status & Backup bar */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .pill.warn {
+      background: rgba(180, 118, 44, 0.14);
+      color: #7c4d14;
+    }
+
+    .backup-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.58);
+      color: var(--text-main);
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .btn:hover { background: rgba(255, 255, 255, 0.78); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(185, 74, 72, 0.25);
+    }
+    .btn-danger:hover { background: rgba(185, 74, 72, 0.2); }
+
+    .btn-sm { padding: 5px 10px; font-size: 11px; }
+
+    /* Controls Card */
+    .controls-card {
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.62);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-size: 13px;
+      font-family: var(--font);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: var(--accent);
+    }
+
+    .search-wrap { flex: 1 1 180px; }
+    .mood-wrap { flex: 0 0 132px; }
+
+    .segmented-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* On This Day Recall Card */
+    .recall-card {
+      border-radius: var(--radius-lg);
+      padding: 12px 15px;
+      margin-bottom: 14px;
+    }
+
+    .recall-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      gap: 8px;
+    }
+
+    .recall-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-strong);
+    }
+
+    .recall-toggle {
+      font-size: 11px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .recall-list {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .recall-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .recall-item:hover {
+      background: rgba(255, 255, 255, 0.8);
+      transform: translateY(-1px);
+    }
+
+    .recall-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .recall-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .recall-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      margin-right: 5px;
+    }
+
+    .recall-meta {
+      font-size: 11px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .recall-item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Calendar View */
+    .calendar-card {
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 0.95;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.36);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 2px 4px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .cal-cell:hover {
+      background: rgba(255, 255, 255, 0.68);
+      transform: translateY(-1px);
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .cal-cell.today {
+      border: 2px solid var(--accent);
+      background: rgba(255, 255, 255, 0.66);
+    }
+
+    .cal-cell.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .cal-day-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .cal-indicators {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mood-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .cam-mini {
+      font-size: 9px;
+      line-height: 1;
+    }
+
+    .cal-selected-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 2px 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cal-selected-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cal-empty-day {
+      border-radius: var(--radius-lg);
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--text-sub);
+    }
+
+    .cal-empty-day p {
+      margin: 0 0 12px;
+      font-size: 13px;
+    }
+
+    /* Entry Cards */
+    .entries-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .entry-card {
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .entry-card:hover {
+      background: rgba(255, 255, 255, 0.66);
+      transform: translateY(-2px);
+    }
+
+    .card-compact-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-body { flex: 1; min-width: 0; }
+
+    .entry-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+
+    .mood-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      color: var(--text-main);
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .entry-summary {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-sub);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: pre-line;
+    }
+
+    .thumb-compact {
+      width: 84px;
+      height: 84px;
+      border-radius: 14px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .thumb-compact.mini {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+    }
+
+    .photo-banner {
+      width: 100%;
+      height: 150px;
+      border-radius: 14px;
+      object-fit: cover;
+      margin-top: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      display: block;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .tag-chip {
+      font-size: 11px;
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+    }
+
+    /* 5 Life Category Mini-Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .mini-pillar {
+      border-radius: 12px;
+      padding: 7px 9px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .mini-pillar-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-strong);
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-pillar-text {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text-main);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: pre-line;
+    }
+
+    /* Empty state */
+    .empty-state {
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .empty-state h3 { margin: 8px 0 6px; font-size: 17px; }
+    .empty-state p { margin: 0 0 16px; font-size: 13px; color: var(--text-sub); }
+
+    /* Floating Write Button */
+    .fab {
+      position: fixed;
+      right: max(18px, calc(50% - 392px));
+      bottom: max(20px, env(safe-area-inset-bottom));
+      z-index: 40;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--font);
+      padding: 13px 20px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .fab:hover { background: var(--accent-strong); transform: translateY(-2px); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 32, 28, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+      padding: 18px 18px 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 { margin: 0; font-size: 18px; }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr 1fr;
+      gap: 9px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+
+    .pillar-editor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    @media (max-width: 560px) {
+      .pillar-editor-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Photos editor */
+    .photo-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .photo-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .photo-item.is-cover { border-color: var(--accent); }
+
+    .photo-item img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-item-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px;
+      gap: 3px;
+    }
+
+    .photo-mini-btn {
+      flex: 1;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--text-main);
+    }
+
+    .photo-mini-btn.cover-active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .focal-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .focal-preview {
+      width: 100%;
+      height: 110px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .focal-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .focal-controls input[type="range"] { flex: 1; min-width: 120px; accent-color: var(--accent); }
+
+    /* Detail view */
+    .detail-summary {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-main);
+      white-space: pre-line;
+      margin: 12px 0;
+    }
+
+    .detail-pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .detail-pillar-card {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+    }
+
+    .detail-photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .detail-photos img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: zoom-in;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(12, 18, 16, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(30, 44, 39, 0.9);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 300;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body data-theme="mist">
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="header-card glass">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">🌿</div>
+          <div>
+            <h1>拾光日記</h1>
+            <p id="statsText">載入中...</p>
+          </div>
+        </div>
+
+        <div class="theme-row" id="themeSwitcher" aria-label="主題切換">
+          <button class="theme-dot active" data-theme="mist">晨霧雨林</button>
+          <button class="theme-dot" data-theme="slate">霧藍石板</button>
+          <button class="theme-dot" data-theme="wood">暖木雨屋</button>
+          <button class="theme-dot" data-theme="dawn">晨曦微光</button>
+          <button class="theme-dot" data-theme="mica">雲母岩灰</button>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div class="status-left">
+          <span class="pill" id="storageBadge">💾 儲存初始化中...</span>
+        </div>
+        <div class="backup-actions">
+          <button class="btn btn-sm" id="exportJsonBtn">匯出 JSON</button>
+          <button class="btn btn-sm" id="exportTxtBtn">匯出 TXT</button>
+          <button class="btn btn-sm" id="importJsonBtn">匯入 JSON</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Search, Filter, View Mode & Card Layout -->
+    <section class="controls-card glass">
+      <div class="controls-row">
+        <div class="search-wrap">
+          <input type="search" id="searchInput" class="input" placeholder="搜尋標題、隨筆、五格內容或標籤..." />
+        </div>
+        <div class="mood-wrap">
+          <select id="moodFilter" class="select">
+            <option value="all">所有心情</option>
+            <option value="平靜">平靜</option>
+            <option value="開心">開心</option>
+            <option value="滿足">滿足</option>
+            <option value="感動">感動</option>
+            <option value="思考">思考</option>
+            <option value="疲憊">疲憊</option>
+            <option value="低落">低落</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="segmented-row">
+        <!-- View Switcher: List | Calendar -->
+        <div class="segmented" role="tablist" aria-label="檢視模式">
+          <button class="seg-btn active" id="viewListBtn" data-view="list">清單</button>
+          <button class="seg-btn" id="viewCalendarBtn" data-view="calendar">月曆</button>
+        </div>
+
+        <!-- Card Layout Switcher -->
+        <div class="segmented" role="tablist" aria-label="卡片版面">
+          <button class="seg-btn active" id="layoutCompactBtn" data-layout="compact">方案 1：緊湊貼頂</button>
+          <button class="seg-btn" id="layoutBannerBtn" data-layout="banner">方案 2：下方橫圖</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- On This Day / Last Month Recall Card -->
+    <section id="recallSection" class="recall-card glass hidden"></section>
+
+    <!-- Main List View -->
+    <main id="listView">
+      <div id="entriesContainer" class="entries-list"></div>
+    </main>
+
+    <!-- Interactive Calendar Review View -->
+    <section id="calendarView" class="hidden">
+      <div class="calendar-card glass">
+        <div class="cal-header">
+          <div class="cal-title" id="calMonthTitle">2027 年 1 月</div>
+          <div class="cal-nav">
+            <button class="btn btn-sm" id="calPrevBtn">‹ 上月</button>
+            <button class="btn btn-sm" id="calTodayBtn">今日</button>
+            <button class="btn btn-sm" id="calNextBtn">下月 ›</button>
+          </div>
+        </div>
+        <div class="cal-weekdays">
+          <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="cal-selected-header">
+        <div class="cal-selected-title" id="calSelectedTitle"></div>
+        <button class="btn btn-sm btn-primary hidden" id="calQuickAddBtn">+ 寫這一天</button>
+      </div>
+      <div id="calEntriesContainer" class="entries-list"></div>
+    </section>
+  </div>
+
+  <!-- Floating Add Button -->
+  <button class="fab" id="newEntryBtn">+ 寫日記</button>
+
+  <!-- Create / Edit Modal -->
+  <div class="modal-backdrop" id="editorModal">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="editorTitle">新增日記</h2>
+        <button class="btn btn-sm" id="closeEditorBtn">關閉</button>
+      </div>
+
+      <form id="entryForm">
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="fDate">日期</label>
+            <input type="date" id="fDate" class="input" required />
+          </div>
+          <div class="field">
+            <label for="fTitle">標題</label>
+            <input type="text" id="fTitle" class="input" placeholder="例如：雨後散步與咖啡" required />
+          </div>
+          <div class="field">
+            <label for="fMood">心情</label>
+            <select id="fMood" class="select">
+              <option value="平靜">平靜</option>
+              <option value="開心">開心</option>
+              <option value="滿足">滿足</option>
+              <option value="感動">感動</option>
+              <option value="思考">思考</option>
+              <option value="疲憊">疲憊</option>
+              <option value="低落">低落</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fTags">標籤（用逗號或空白分隔）</label>
+          <input type="text" id="fTags" class="input" placeholder="例如：旅行, 咖啡, 家人" />
+        </div>
+
+        <div class="field">
+          <label for="fSummary">隨筆內文 / 今日總結</label>
+          <textarea id="fSummary" class="textarea" rows="3" placeholder="寫下今天的整體感受或難忘片段..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>五大生活格仔</label>
+          <div class="pillar-editor-grid">
+            <div>
+              <label for="fFamily" style="font-size:11px;">🏡 家庭</label>
+              <textarea id="fFamily" class="textarea" rows="2" placeholder="與家人的互動..."></textarea>
+            </div>
+            <div>
+              <label for="fCareer" style="font-size:11px;">💼 事業</label>
+              <textarea id="fCareer" class="textarea" rows="2" placeholder="工作、學習與進展..."></textarea>
+            </div>
+            <div>
+              <label for="fLove" style="font-size:11px;">❤️ 愛情</label>
+              <textarea id="fLove" class="textarea" rows="2" placeholder="關係與心動時刻..."></textarea>
+            </div>
+            <div>
+              <label for="fHobbies" style="font-size:11px;">🎨 興趣</label>
+              <textarea id="fHobbies" class="textarea" rows="2" placeholder="閱讀、運動、嗜好..."></textarea>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label for="fFriends" style="font-size:11px;">🤝 朋友</label>
+              <textarea id="fFriends" class="textarea" rows="2" placeholder="與朋友的相聚或訊息..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>相片（最多 6 張，自動壓縮至 1280px）</label>
+          <input type="file" id="fPhotos" accept="image/*" multiple class="input" />
+          <div id="photoPreviewGrid" class="photo-preview-grid"></div>
+
+          <div id="focalBox" class="focal-box hidden">
+            <img id="focalPreviewImg" class="focal-preview" alt="橫幅焦點預覽" />
+            <div class="focal-controls">
+              <span style="font-size:11px;font-weight:700;color:var(--text-sub);">橫幅焦點：<span id="focalValText">50%</span></span>
+              <input type="range" id="fBannerPosY" min="0" max="100" value="50" />
+              <button type="button" class="btn btn-sm" data-focal="20">偏上</button>
+              <button type="button" class="btn btn-sm" data-focal="50">置中</button>
+              <button type="button" class="btn btn-sm" data-focal="80">偏下</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn" id="cancelEditorBtn">取消</button>
+          <button type="submit" class="btn btn-primary">儲存日記</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-panel" id="detailContent"></div>
+  </div>
+
+  <!-- Import Mode Modal (replaces native confirm/alert) -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal-panel" style="max-width:420px;">
+      <div class="modal-header">
+        <h2>匯入 JSON 備份</h2>
+        <button class="btn btn-sm" id="closeImportBtn">關閉</button>
+      </div>
+      <p id="importSummaryText" style="font-size:13px;line-height:1.6;color:var(--text-sub);margin-top:0;"></p>
+      <div class="modal-footer">
+        <button class="btn" id="importMergeBtn">合併匯入（保留現有）</button>
+        <button class="btn btn-danger" id="importReplaceBtn">覆蓋現有全部資料</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-backdrop" id="deleteModal">
+    <div class="modal-panel" style="max-width:380px;">
+      <div class="modal-header">
+        <h2>確定刪除？</h2>
+      </div>
+      <p style="font-size:13px;color:var(--text-sub);margin-top:0;">刪除後無法復原，建議先匯出 JSON 備份。</p>
+      <div class="modal-footer">
+        <button class="btn" id="cancelDeleteBtn">取消</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">確認刪除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="closeLightboxBtn" aria-label="關閉預覽">×</button>
+    <img id="lightboxImg" src="" alt="相片放大預覽" />
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. Constants & Metadata
+      ===================================================================== */
+      const DB_NAME = "ShiguangDiaryDB";
+      const DB_VERSION = 1;
+      const STORE_NAME = "entries";
+      const LS_ENTRIES_KEY = "shiguang_diary_entries_v1";
+      const LS_THEME_KEY = "shiguang_theme_v1";
+      const LS_LAYOUT_KEY = "shiguang_layout_mode_v1";
+
+      const THEME_META_COLORS = {
+        mist: "#dce8e2",
+        slate: "#d5e0ec",
+        wood: "#e4d9cb",
+        dawn: "#e9e0e5",
+        mica: "#dde2e4"
+      };
+
+      const MOOD_META = {
+        "平靜": { emoji: "🌿", color: "#5b8e7d" },
+        "開心": { emoji: "☀️", color: "#e09f3e" },
+        "滿足": { emoji: "🍵", color: "#6b9080" },
+        "感動": { emoji: "✨", color: "#b56576" },
+        "思考": { emoji: "🌙", color: "#5c6f8a" },
+        "疲憊": { emoji: "🌧️", color: "#7f8fa6" },
+        "低落": { emoji: "🌫️", color: "#8d8699" }
+      };
+
+      const PILLARS = [
+        { key: "family", label: "家庭", icon: "🏡" },
+        { key: "career", label: "事業", icon: "💼" },
+        { key: "love", label: "愛情", icon: "❤️" },
+        { key: "hobbies", label: "興趣", icon: "🎨" },
+        { key: "friends", label: "朋友", icon: "🤝" }
+      ];
+
+      /* =====================================================================
+         2. App State
+      ===================================================================== */
+      const state = {
+        entries: [],
+        storageMode: "memory", // "idb" | "localStorage" | "memory"
+        db: null,
+        theme: "mist",
+        layout: "compact", // "compact" | "banner"
+        viewMode: "list",  // "list" | "calendar"
+        recallCollapsed: false,
+        calYear: new Date().getFullYear(),
+        calMonth: new Date().getMonth(), // 0-11
+        selectedDate: getTodayStr(),
+        editingId: null,
+        draftPhotos: [],
+        draftCoverIndex: 0,
+        draftBannerPosY: 50,
+        pendingImportEntries: null,
+        pendingDeleteId: null
+      };
+
+      /* =====================================================================
+         3. Utility Helpers & Schema Normalization
+      ===================================================================== */
+      function getTodayStr() {
+        const d = new Date();
+        return toDateStr(d.getFullYear(), d.getMonth() + 1, d.getDate());
+      }
+
+      function toDateStr(y, m, d) {
+        return `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      }
+
+      function generateId() {
+        return "d_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function normalizeEntry(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const pObj = (raw.pillars && typeof raw.pillars === "object") ? raw.pillars : {};
+        const cObj = (raw.categories && typeof raw.categories === "object") ? raw.categories : {};
+        const pick = (...vals) => {
+          for (const v of vals) {
+            if (typeof v === "string" && v.trim() !== "") return v.trim();
+          }
+          return "";
+        };
+
+        const photos = Array.isArray(raw.photos)
+          ? raw.photos.filter(x => typeof x === "string" && x.length > 0).slice(0, 6)
+          : [];
+        const maxCover = Math.max(0, photos.length - 1);
+        const rawCover = Number.isFinite(Number(raw.coverIndex)) ? Math.floor(Number(raw.coverIndex)) : 0;
+        const coverIndex = Math.min(Math.max(0, rawCover), maxCover);
+        const rawPosY = Number.isFinite(Number(raw.bannerPosY)) ? Number(raw.bannerPosY) : 50;
+        const bannerPosY = Math.min(100, Math.max(0, rawPosY));
+
+        let tags = [];
+        if (Array.isArray(raw.tags)) {
+          tags = raw.tags.map(t => String(t).trim()).filter(Boolean);
+        } else if (typeof raw.tags === "string") {
+          tags = raw.tags.split(/[,\s，]+/).map(t => t.trim()).filter(Boolean);
+        }
+
+        return {
+          id: typeof raw.id === "string" && raw.id.trim() ? raw.id.trim() : generateId(),
+          date: typeof raw.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : getTodayStr(),
+          title: typeof raw.title === "string" && raw.title.trim() ? raw.title.trim() : "未命名日記",
+          mood: MOOD_META[raw.mood] ? raw.mood : "平靜",
+          tags,
+          summary: typeof raw.summary === "string" ? raw.summary : (typeof raw.content === "string" ? raw.content : ""),
+          family: pick(raw.family, pObj.family, cObj.family),
+          career: pick(raw.career, pObj.career, cObj.career),
+          love: pick(raw.love, pObj.love, cObj.love),
+          hobbies: pick(raw.hobbies, raw.hobby, pObj.hobbies, pObj.hobby, cObj.hobbies, cObj.hobby),
+          friends: pick(raw.friends, pObj.friends, cObj.friends),
+          photos,
+          coverIndex,
+          bannerPosY,
+          updatedAt: Number.isFinite(Number(raw.updatedAt)) ? Number(raw.updatedAt) : Date.now()
+        };
+      }
+
+      function sortEntries(list) {
+        return [...list].sort((a, b) => {
+          if (b.date !== a.date) return b.date.localeCompare(a.date);
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
+      }
+
+      /* =====================================================================
+         4. Storage Engine: IndexedDB + Auto-Migration + Safe Fallback
+      ===================================================================== */
+      function openIDB() {
+        return new Promise((resolve, reject) => {
+          if (typeof indexedDB === "undefined") {
+            return reject(new Error("IndexedDB not supported"));
+          }
+          let req;
+          try {
+            req = indexedDB.open(DB_NAME, DB_VERSION);
+          } catch (err) {
+            return reject(err);
+          }
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: "id" });
+            }
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = () => reject(req.error || new Error("IDB open failed"));
+        });
+      }
+
+      function idbGetAll(db) {
+        return new Promise((resolve, reject) => {
+          try {
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const store = tx.objectStore(STORE_NAME);
+            const req = store.getAll();
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => reject(req.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function idbPut(db, entry) {
+        return new Promise((resolve, reject) => {
+          try {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            tx.objectStore(STORE_NAME).put(entry);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function idbDelete(db, id) {
+        return new Promise((resolve, reject) => {
+          try {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            tx.objectStore(STORE_NAME).delete(id);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function idbReplaceAll(db, entries) {
+        return new Promise((resolve, reject) => {
+          try {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            const store = tx.objectStore(STORE_NAME);
+            store.clear();
+            entries.forEach(item => store.put(item));
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function safeReadLocalEntries() {
+        try {
+          const raw = localStorage.getItem(LS_ENTRIES_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.map(normalizeEntry).filter(Boolean);
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function safeWriteLocalEntries(entries) {
+        try {
+          localStorage.setItem(LS_ENTRIES_KEY, JSON.stringify(entries));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function updateStorageBadge() {
+        const badge = document.getElementById("storageBadge");
+        if (state.storageMode === "idb") {
+          badge.textContent = "💾 IndexedDB 已啟用";
+          badge.className = "pill";
+        } else if (state.storageMode === "localStorage") {
+          badge.textContent = "💾 localStorage 備援模式";
+          badge.className = "pill warn";
+        } else {
+          badge.textContent = "💾 暫存記憶體模式";
+          badge.className = "pill warn";
+        }
+      }
+
+      async function initStorage() {
+        // Quietly ask browser for persistent storage
+        try {
+          if (navigator.storage && typeof navigator.storage.persist === "function") {
+            navigator.storage.persist().catch(() => {});
+          }
+        } catch (_) {}
+
+        // Try IndexedDB first
+        try {
+          const db = await openIDB();
+          state.db = db;
+          state.storageMode = "idb";
+
+          let existing = (await idbGetAll(db)).map(normalizeEntry).filter(Boolean);
+
+          // Auto-migration from localStorage if IDB is empty (do NOT delete LS backup)
+          if (existing.length === 0) {
+            const legacy = safeReadLocalEntries();
+            if (legacy.length > 0) {
+              await idbReplaceAll(db, legacy);
+              existing = legacy;
+              showToast(`已自動遷移 ${legacy.length} 篇舊日記至 IndexedDB`);
+            }
+          }
+
+          state.entries = sortEntries(existing);
+        } catch (err) {
+          // Graceful fallback to localStorage or memory
+          const fallback = safeReadLocalEntries();
+          state.entries = sortEntries(fallback);
+          state.storageMode = safeWriteLocalEntries(state.entries) ? "localStorage" : "memory";
+        }
+        updateStorageBadge();
+      }
+
+      async function persistSaveEntry(entry) {
+        const idx = state.entries.findIndex(e => e.id === entry.id);
+        if (idx >= 0) state.entries[idx] = entry;
+        else state.entries.push(entry);
+        state.entries = sortEntries(state.entries);
+
+        if (state.storageMode === "idb" && state.db) {
+          try {
+            await idbPut(state.db, entry);
+          } catch (_) {
+            safeWriteLocalEntries(state.entries);
+          }
+        } else if (state.storageMode === "localStorage") {
+          safeWriteLocalEntries(state.entries);
+        }
+      }
+
+      async function persistDeleteEntry(id) {
+        state.entries = state.entries.filter(e => e.id !== id);
+        if (state.storageMode === "idb" && state.db) {
+          try {
+            await idbDelete(state.db, id);
+          } catch (_) {
+            safeWriteLocalEntries(state.entries);
+          }
+        } else if (state.storageMode === "localStorage") {
+          safeWriteLocalEntries(state.entries);
+        }
+      }
+
+      async function persistReplaceAll(newEntries) {
+        state.entries = sortEntries(newEntries);
+        if (state.storageMode === "idb" && state.db) {
+          try {
+            await idbReplaceAll(state.db, state.entries);
+          } catch (_) {
+            safeWriteLocalEntries(state.entries);
+          }
+        } else if (state.storageMode === "localStorage") {
+          safeWriteLocalEntries(state.entries);
+        }
+      }
+
+      /* =====================================================================
+         5. Preferences (Theme & Card Layout)
+      ===================================================================== */
+      function applyTheme(theme) {
+        const valid = THEME_META_COLORS[theme] ? theme : "mist";
+        state.theme = valid;
+        document.body.setAttribute("data-theme", valid);
+        const meta = document.getElementById("metaThemeColor");
+        if (meta) meta.setAttribute("content", THEME_META_COLORS[valid]);
+        document.querySelectorAll(".theme-dot").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.theme === valid);
+        });
+        try { localStorage.setItem(LS_THEME_KEY, valid); } catch (_) {}
+      }
+
+      function applyLayout(layout) {
+        state.layout = layout === "banner" ? "banner" : "compact";
+        document.getElementById("layoutCompactBtn").classList.toggle("active", state.layout === "compact");
+        document.getElementById("layoutBannerBtn").classList.toggle("active", state.layout === "banner");
+        try { localStorage.setItem(LS_LAYOUT_KEY, state.layout); } catch (_) {}
+        renderAll();
+      }
+
+      function applyViewMode(mode) {
+        state.viewMode = mode === "calendar" ? "calendar" : "list";
+        document.getElementById("viewListBtn").classList.toggle("active", state.viewMode === "list");
+        document.getElementById("viewCalendarBtn").classList.toggle("active", state.viewMode === "calendar");
+        document.getElementById("listView").classList.toggle("hidden", state.viewMode !== "list");
+        document.getElementById("calendarView").classList.toggle("hidden", state.viewMode !== "calendar");
+        renderAll();
+      }
+
+      /* =====================================================================
+         6. Filtering & Recall ('那年今日' / '上月今日')
+      ===================================================================== */
+      function getFilteredEntries() {
+        const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+        const mood = document.getElementById("moodFilter").value;
+        return state.entries.filter(e => {
+          if (mood !== "all" && e.mood !== mood) return false;
+          if (!kw) return true;
+          const haystack = [
+            e.title, e.date, e.mood, e.summary,
+            e.family, e.career, e.love, e.hobbies, e.friends,
+            ...(e.tags || [])
+          ].join(" ").toLowerCase();
+          return haystack.includes(kw);
+        });
+      }
+
+      function getRecallMatches() {
+        const now = new Date();
+        const curY = now.getFullYear();
+        const curM = now.getMonth() + 1;
+        const curD = now.getDate();
+        const mmdd = `${String(curM).padStart(2, "0")}-${String(curD).padStart(2, "0")}`;
+
+        const prevM = curM === 1 ? 12 : curM - 1;
+        const prevMY = curM === 1 ? curY - 1 : curY;
+        const lastMonthDate = toDateStr(prevMY, prevM, curD);
+
+        const matches = [];
+        for (const e of state.entries) {
+          if (!e.date) continue;
+          const ey = Number(e.date.slice(0, 4));
+          if (e.date.slice(5) === mmdd && ey < curY) {
+            matches.push({ entry: e, label: `那年今日 · ${curY - ey} 年前` });
+          } else if (e.date === lastMonthDate) {
+            matches.push({ entry: e, label: "上月今日" });
+          }
+        }
+        return matches;
+      }
+
+      function renderRecallCard() {
+        const box = document.getElementById("recallSection");
+        const matches = getRecallMatches();
+        if (matches.length === 0) {
+          box.classList.add("hidden");
+          box.innerHTML = "";
+          return;
+        }
+        box.classList.remove("hidden");
+
+        const itemsHtml = state.recallCollapsed ? "" : `
+          <div class="recall-list">
+            ${matches.map(({ entry, label }) => {
+              const cover = entry.photos[entry.coverIndex] || entry.photos[0] || "";
+              const moodInfo = MOOD_META[entry.mood] || MOOD_META["平靜"];
+              return `
+                <div class="recall-item" data-detail-id="${escapeHtml(entry.id)}">
+                  <div class="recall-item-left">
+                    ${cover ? `<img class="recall-thumb" src="${cover}" alt="封面" style="object-position:center ${entry.bannerPosY}%;" />` : ""}
+                    <div style="min-width:0;">
+                      <div class="recall-meta">
+                        <span class="recall-badge">${escapeHtml(label)}</span>
+                        <span>${escapeHtml(entry.date)} · ${moodInfo.emoji} ${escapeHtml(entry.mood)}</span>
+                      </div>
+                      <div class="recall-item-title">${escapeHtml(entry.title)}</div>
+                    </div>
+                  </div>
+                  <span style="font-size:12px;color:var(--accent);font-weight:700;flex-shrink:0;">查看 ›</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        box.innerHTML = `
+          <div class="recall-header" id="recallToggleBtn">
+            <div class="recall-title">🕰️ 那年今日 / 上月回顧（${matches.length} 篇）</div>
+            <div class="recall-toggle">${state.recallCollapsed ? "展開 ▾" : "收合 ▴"}</div>
+          </div>
+          ${itemsHtml}
+        `;
+
+        document.getElementById("recallToggleBtn").addEventListener("click", () => {
+          state.recallCollapsed = !state.recallCollapsed;
+          renderRecallCard();
+        });
+        box.querySelectorAll("[data-detail-id]").forEach(el => {
+          el.addEventListener("click", () => openDetailModal(el.dataset.detailId));
+        });
+      }
+
+      /* =====================================================================
+         7. Rendering Entry Cards, List View & Calendar View
+      ===================================================================== */
+      function buildEntryCardHtml(e) {
+        const moodInfo = MOOD_META[e.mood] || MOOD_META["平靜"];
+        const filledPillars = PILLARS.filter(p => (e[p.key] || "").trim() !== "");
+        const hasSummary = (e.summary || "").trim() !== "";
+        const hasTextContent = hasSummary || filledPillars.length > 0;
+        const cover = e.photos[e.coverIndex] || e.photos[0] || "";
+        const posY = Number.isFinite(e.bannerPosY) ? e.bannerPosY : 50;
+
+        const tagsHtml = e.tags.length > 0
+          ? `<div class="tags-row">${e.tags.map(t => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("")}</div>`
+          : "";
+
+        const pillarsHtml = filledPillars.length > 0
+          ? `<div class="pillars-grid">
+              ${filledPillars.map(p => `
+                <div class="mini-pillar">
+                  <div class="mini-pillar-label">${p.icon} ${p.label}</div>
+                  <div class="mini-pillar-text">${escapeHtml(e[p.key])}</div>
+                </div>
+              `).join("")}
+            </div>`
+          : "";
+
+        const metaHtml = `
+          <div class="entry-meta">
+            <span>${escapeHtml(e.date)}</span>
+            <span class="mood-tag">${moodInfo.emoji} ${escapeHtml(e.mood)}</span>
+            ${e.photos.length > 0 ? `<span>📷 ${e.photos.length}</span>` : ""}
+          </div>
+        `;
+
+        if (state.layout === "banner") {
+          return `
+            <article class="entry-card glass" data-entry-id="${escapeHtml(e.id)}">
+              ${metaHtml}
+              <h3 class="entry-title">${escapeHtml(e.title)}</h3>
+              ${hasSummary ? `<p class="entry-summary">${escapeHtml(e.summary)}</p>` : ""}
+              ${cover ? `<img class="photo-banner" src="${cover}" alt="日記封面" style="object-position:center ${posY}%;" />` : ""}
+              ${pillarsHtml}
+              ${tagsHtml}
+            </article>
+          `;
+        }
+
+        // Compact layout: 56x56px when summary & pillars are both empty, otherwise 84x84px
+        return `
+          <article class="entry-card glass" data-entry-id="${escapeHtml(e.id)}">
+            <div class="card-compact-top">
+              <div class="card-body">
+                ${metaHtml}
+                <h3 class="entry-title">${escapeHtml(e.title)}</h3>
+                ${hasSummary ? `<p class="entry-summary">${escapeHtml(e.summary)}</p>` : ""}
+              </div>
+              ${cover ? `<img class="thumb-compact ${hasTextContent ? "" : "mini"}" src="${cover}" alt="縮圖" style="object-position:center ${posY}%;" />` : ""}
+            </div>
+            ${pillarsHtml}
+            ${tagsHtml}
+          </article>
+        `;
+      }
+
+      function bindCardClicks(container) {
+        container.querySelectorAll("[data-entry-id]").forEach(el => {
+          el.addEventListener("click", () => openDetailModal(el.dataset.entryId));
+        });
+      }
+
+      function renderListView() {
+        const container = document.getElementById("entriesContainer");
+        const list = getFilteredEntries();
+
+        if (state.entries.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state glass">
+              <div style="font-size:34px;">🌱</div>
+              <h3>還沒有任何日記</h3>
+              <p>開始記錄你的第一篇拾光日記，或先載入示範資料體驗「那年今日」與「月曆回顧」。</p>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="emptyNewBtn">+ 寫第一篇日記</button>
+                <button class="btn" id="loadSampleBtn">載入示範日記</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("emptyNewBtn").addEventListener("click", () => openEditorModal());
+          document.getElementById("loadSampleBtn").addEventListener("click", loadSampleEntries);
+          return;
+        }
+
+        if (list.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state glass">
+              <div style="font-size:28px;">🔍</div>
+              <h3>找不到符合條件的日記</h3>
+              <p>試試清除搜尋關鍵字或切換心情篩選。</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = list.map(buildEntryCardHtml).join("");
+        bindCardClicks(container);
+      }
+
+      function renderCalendarView() {
+        const y = state.calYear;
+        const m = state.calMonth; // 0-11
+        document.getElementById("calMonthTitle").textContent = `${y} 年 ${m + 1} 月`;
+
+        const firstDay = new Date(y, m, 1).getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const todayStr = getTodayStr();
+
+        // Map filtered entries by date
+        const byDate = {};
+        getFilteredEntries().forEach(e => {
+          if (!byDate[e.date]) byDate[e.date] = [];
+          byDate[e.date].push(e);
+        });
+
+        const grid = document.getElementById("calGrid");
+        let cellsHtml = "";
+        for (let i = 0; i < firstDay; i++) {
+          cellsHtml += `<div class="cal-cell empty"></div>`;
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateStr = toDateStr(y, m + 1, day);
+          const dayEntries = byDate[dateStr] || [];
+          const hasPhoto = dayEntries.some(e => e.photos.length > 0);
+          const dotsHtml = dayEntries.slice(0, 3).map(e => {
+            const c = (MOOD_META[e.mood] || MOOD_META["平靜"]).color;
+            return `<span class="mood-dot" style="background:${c};" title="${escapeHtml(e.mood)}"></span>`;
+          }).join("");
+
+          const cls = [
+            "cal-cell",
+            dateStr === todayStr ? "today" : "",
+            dateStr === state.selectedDate ? "selected" : ""
+          ].filter(Boolean).join(" ");
+
+          cellsHtml += `
+            <button type="button" class="${cls}" data-cal-date="${dateStr}">
+              <span class="cal-day-num">${day}</span>
+              <span class="cal-indicators">${dotsHtml}${hasPhoto ? `<span class="cam-mini">📷</span>` : ""}</span>
+            </button>
+          `;
+        }
+        grid.innerHTML = cellsHtml;
+
+        grid.querySelectorAll("[data-cal-date]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.selectedDate = btn.dataset.calDate;
+            renderCalendarView();
+          });
+        });
+
+        // Selected day entries panel
+        const selectedList = byDate[state.selectedDate] || [];
+        document.getElementById("calSelectedTitle").textContent = `${state.selectedDate} · ${selectedList.length} 篇日記`;
+        const quickAddBtn = document.getElementById("calQuickAddBtn");
+        quickAddBtn.classList.toggle("hidden", selectedList.length === 0);
+
+        const entriesBox = document.getElementById("calEntriesContainer");
+        if (selectedList.length === 0) {
+          entriesBox.innerHTML = `
+            <div class="cal-empty-day glass">
+              <p>這一天（${escapeHtml(state.selectedDate)}）暫時未有日記紀錄。</p>
+              <button type="button" class="btn btn-primary" id="calBackfillBtn">+ 補寫這一天</button>
+            </div>
+          `;
+          document.getElementById("calBackfillBtn").addEventListener("click", () => {
+            openEditorModal(null, state.selectedDate);
+          });
+        } else {
+          entriesBox.innerHTML = selectedList.map(buildEntryCardHtml).join("");
+          bindCardClicks(entriesBox);
+        }
+      }
+
+      function renderAll() {
+        const totalPhotos = state.entries.reduce((acc, e) => acc + e.photos.length, 0);
+        document.getElementById("statsText").textContent = `共 ${state.entries.length} 篇日記 · ${totalPhotos} 張相片`;
+        renderRecallCard();
+        if (state.viewMode === "list") renderListView();
+        else renderCalendarView();
+      }
+
+      /* =====================================================================
+         8. Editor Modal & Photo Compression (Max 1280px JPEG 0.82)
+      ===================================================================== */
+      function compressImage(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const maxSide = 1280;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxSide || h > maxSide) {
+                if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
+                else { w = Math.round(w * (maxSide / h)); h = maxSide; }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL("image/jpeg", 0.82));
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function renderDraftPhotos() {
+        const grid = document.getElementById("photoPreviewGrid");
+        const focalBox = document.getElementById("focalBox");
+        if (state.draftPhotos.length === 0) {
+          grid.innerHTML = "";
+          focalBox.classList.add("hidden");
+          return;
+        }
+        if (state.draftCoverIndex >= state.draftPhotos.length) state.draftCoverIndex = 0;
+
+        grid.innerHTML = state.draftPhotos.map((src, idx) => `
+          <div class="photo-item ${idx === state.draftCoverIndex ? "is-cover" : ""}">
+            <img src="${src}" alt="預覽 ${idx + 1}" />
+            <div class="photo-item-actions">
+              <button type="button" class="photo-mini-btn ${idx === state.draftCoverIndex ? "cover-active" : ""}" data-set-cover="${idx}">
+                ${idx === state.draftCoverIndex ? "★ 封面" : "設封面"}
+              </button>
+              <button type="button" class="photo-mini-btn" data-del-photo="${idx}">✕</button>
+            </div>
+          </div>
+        `).join("");
+
+        grid.querySelectorAll("[data-set-cover]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.draftCoverIndex = Number(btn.dataset.setCover);
+            renderDraftPhotos();
+          });
+        });
+        grid.querySelectorAll("[data-del-photo]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.delPhoto);
+            state.draftPhotos.splice(idx, 1);
+            if (state.draftCoverIndex >= state.draftPhotos.length) state.draftCoverIndex = 0;
+            renderDraftPhotos();
+          });
+        });
+
+        focalBox.classList.remove("hidden");
+        const previewImg = document.getElementById("focalPreviewImg");
+        previewImg.src = state.draftPhotos[state.draftCoverIndex];
+        previewImg.style.objectPosition = `center ${state.draftBannerPosY}%`;
+        document.getElementById("fBannerPosY").value = state.draftBannerPosY;
+        document.getElementById("focalValText").textContent = `${state.draftBannerPosY}%`;
+      }
+
+      function openEditorModal(entryId = null, prefillDate = null) {
+        state.editingId = entryId;
+        const entry = entryId ? state.entries.find(e => e.id === entryId) : null;
+
+        document.getElementById("editorTitle").textContent = entry ? "編輯日記" : "新增日記";
+        document.getElementById("fDate").value = entry ? entry.date : (prefillDate || getTodayStr());
+        document.getElementById("fTitle").value = entry ? entry.title : "";
+        document.getElementById("fMood").value = entry ? entry.mood : "平靜";
+        document.getElementById("fTags").value = entry ? entry.tags.join(", ") : "";
+        document.getElementById("fSummary").value = entry ? entry.summary : "";
+        document.getElementById("fFamily").value = entry ? entry.family : "";
+        document.getElementById("fCareer").value = entry ? entry.career : "";
+        document.getElementById("fLove").value = entry ? entry.love : "";
+        document.getElementById("fHobbies").value = entry ? entry.hobbies : "";
+        document.getElementById("fFriends").value = entry ? entry.friends : "";
+        document.getElementById("fPhotos").value = "";
+
+        state.draftPhotos = entry ? [...entry.photos] : [];
+        state.draftCoverIndex = entry ? entry.coverIndex : 0;
+        state.draftBannerPosY = entry ? entry.bannerPosY : 50;
+        renderDraftPhotos();
+
+        document.getElementById("editorModal").classList.add("open");
+      }
+
+      function closeEditorModal() {
+        document.getElementById("editorModal").classList.remove("open");
+      }
+
+      /* =====================================================================
+         9. Detail Modal & Lightbox
+      ===================================================================== */
+      function openDetailModal(id) {
+        const e = state.entries.find(item => item.id === id);
+        if (!e) return;
+        const moodInfo = MOOD_META[e.mood] || MOOD_META["平靜"];
+        const filledPillars = PILLARS.filter(p => (e[p.key] || "").trim() !== "");
+
+        const html = `
+          <div class="modal-header">
+            <div>
+              <div class="entry-meta" style="margin-bottom:4px;">
+                <span>${escapeHtml(e.date)}</span>
+                <span class="mood-tag">${moodInfo.emoji} ${escapeHtml(e.mood)}</span>
+              </div>
+              <h2 style="margin:0;">${escapeHtml(e.title)}</h2>
+            </div>
+            <button class="btn btn-sm" id="closeDetailBtn">關閉</button>
+          </div>
+          ${e.tags.length > 0 ? `<div class="tags-row">${e.tags.map(t => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("")}</div>` : ""}
+          ${e.summary ? `<div class="detail-summary">${escapeHtml(e.summary)}</div>` : ""}
+          ${filledPillars.length > 0 ? `
+            <div class="detail-pillars">
+              ${filledPillars.map(p => `
+                <div class="detail-pillar-card">
+                  <div class="mini-pillar-label" style="font-size:12px;">${p.icon} ${p.label}</div>
+                  <div style="font-size:13px;line-height:1.6;white-space:pre-line;margin-top:4px;">${escapeHtml(e[p.key])}</div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+          ${e.photos.length > 0 ? `
+            <div class="detail-photos">
+              ${e.photos.map(src => `<img src="${src}" data-zoom="${src}" alt="日記相片" />`).join("")}
+            </div>
+          ` : ""}
+          <div class="modal-footer">
+            <button class="btn btn-danger" id="detailDeleteBtn">刪除</button>
+            <button class="btn btn-primary" id="detailEditBtn">編輯</button>
+          </div>
+        `;
+
+        const box = document.getElementById("detailContent");
+        box.innerHTML = html;
+        document.getElementById("detailModal").classList.add("open");
+
+        document.getElementById("closeDetailBtn").addEventListener("click", () => {
+          document.getElementById("detailModal").classList.remove("open");
+        });
+        document.getElementById("detailEditBtn").addEventListener("click", () => {
+          document.getElementById("detailModal").classList.remove("open");
+          openEditorModal(e.id);
+        });
+        document.getElementById("detailDeleteBtn").addEventListener("click", () => {
+          state.pendingDeleteId = e.id;
+          document.getElementById("deleteModal").classList.add("open");
+        });
+        box.querySelectorAll("[data-zoom]").forEach(img => {
+          img.addEventListener("click", () => {
+            document.getElementById("lightboxImg").src = img.dataset.zoom;
+            document.getElementById("lightbox").classList.add("open");
+          });
+        });
+      }
+
+      /* =====================================================================
+         10. Backup & Restore (JSON / TXT)
+      ===================================================================== */
+      function downloadFile(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportJSON() {
+        const payload = JSON.stringify(state.entries, null, 2);
+        downloadFile(payload, `拾光日記_備份_${getTodayStr()}.json`, "application/json;charset=utf-8");
+        showToast("已匯出 JSON 備份");
+      }
+
+      function exportTXT() {
+        const lines = state.entries.map(e => {
+          const blocks = [
+            `【${e.date}】${e.title}（${e.mood}）`,
+            e.tags.length ? `標籤：${e.tags.map(t => "#" + t).join(" ")}` : "",
+            e.summary ? `\n隨筆：\n${e.summary}` : "",
+            ...PILLARS.filter(p => e[p.key]).map(p => `\n${p.icon} ${p.label}：\n${e[p.key]}`),
+            e.photos.length ? `\n（附相片 ${e.photos.length} 張）` : ""
+          ].filter(Boolean);
+          return blocks.join("\n");
+        });
+        downloadFile(lines.join("\n\n==============================\n\n"), `拾光日記_${getTodayStr()}.txt`, "text/plain;charset=utf-8");
+        showToast("已匯出 TXT 文字檔");
+      }
+
+      /* =====================================================================
+         11. Sample Entries (Includes previous year & month for recall testing)
+      ===================================================================== */
+      async function loadSampleEntries() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = now.getMonth() + 1;
+        const d = now.getDate();
+        const prevM = m === 1 ? 12 : m - 1;
+        const prevMY = m === 1 ? y - 1 : y;
+
+        const samples = [
+          normalizeEntry({
+            id: "sample_today",
+            date: toDateStr(y, m, d),
+            title: "晨霧中的靜謐午後",
+            mood: "平靜",
+            tags: ["散步", "咖啡", "慢活"],
+            summary: "今天節奏剛剛好，趁雨停後外出走了半小時，回來泡了一杯手沖咖啡。",
+            family: "晚上跟屋企人一齊整飯，氣氛好溫馨。",
+            career: "順利整理完新版本嘅備份架構，心安咗好多。",
+            hobbies: "睇咗兩章散文集，記低咗幾句好鍾意嘅文字。",
+            friends: "約咗老友下星期去飲早茶。"
+          }),
+          normalizeEntry({
+            id: "sample_last_month",
+            date: toDateStr(prevMY, prevM, d),
+            title: "上個月嘅小確幸",
+            mood: "開心",
+            tags: ["回顧", "下午茶"],
+            summary: "呢篇係上月今日嘅示範紀錄，方便你即時體驗「上月今日」回顧卡！",
+            hobbies: "影咗幾張黃昏雲層，色溫好靚。",
+            friends: "同朋友行街傾咗成個下晝。"
+          }),
+          normalizeEntry({
+            id: "sample_last_year",
+            date: toDateStr(y - 1, m, d),
+            title: "一年前嘅冬日筆記",
+            mood: "滿足",
+            tags: ["那年今日", "紀念"],
+            summary: "轉眼又過咗一年！呢篇係「那年今日」示範日記，點開就可以重溫舊時光。",
+            family: "全家一齊去咗海邊行。",
+            career: "定低咗新一年的學習目標，一步步慢慢行。",
+            love: "一齊去咗間好安靜嘅小店食晚餐。"
+          })
+        ];
+
+        await persistReplaceAll(samples);
+        renderAll();
+        showToast("已載入 3 篇示範日記（含那年今日及上月今日）");
+      }
+
+      /* =====================================================================
+         12. Event Binding & Boot
+      ===================================================================== */
+      function bindEvents() {
+        // Themes
+        document.querySelectorAll(".theme-dot").forEach(btn => {
+          btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+        });
+
+        // View & Layout switchers
+        document.getElementById("viewListBtn").addEventListener("click", () => applyViewMode("list"));
+        document.getElementById("viewCalendarBtn").addEventListener("click", () => applyViewMode("calendar"));
+        document.getElementById("layoutCompactBtn").addEventListener("click", () => applyLayout("compact"));
+        document.getElementById("layoutBannerBtn").addEventListener("click", () => applyLayout("banner"));
+
+        // Search & Filter
+        document.getElementById("searchInput").addEventListener("input", renderAll);
+        document.getElementById("moodFilter").addEventListener("change", renderAll);
+
+        // Calendar navigation
+        document.getElementById("calPrevBtn").addEventListener("click", () => {
+          if (state.calMonth === 0) { state.calMonth = 11; state.calYear--; }
+          else state.calMonth--;
+          renderCalendarView();
+        });
+        document.getElementById("calNextBtn").addEventListener("click", () => {
+          if (state.calMonth === 11) { state.calMonth = 0; state.calYear++; }
+          else state.calMonth++;
+          renderCalendarView();
+        });
+        document.getElementById("calTodayBtn").addEventListener("click", () => {
+          const now = new Date();
+          state.calYear = now.getFullYear();
+          state.calMonth = now.getMonth();
+          state.selectedDate = getTodayStr();
+          renderCalendarView();
+        });
+        document.getElementById("calQuickAddBtn").addEventListener("click", () => {
+          openEditorModal(null, state.selectedDate);
+        });
+
+        // New Entry FAB
+        document.getElementById("newEntryBtn").addEventListener("click", () => {
+          const defaultDate = state.viewMode === "calendar" ? state.selectedDate : getTodayStr();
+          openEditorModal(null, defaultDate);
+        });
+
+        // Editor modal
+        document.getElementById("closeEditorBtn").addEventListener("click", closeEditorModal);
+        document.getElementById("cancelEditorBtn").addEventListener("click", closeEditorModal);
+
+        document.getElementById("fPhotos").addEventListener("change", async (e) => {
+          const files = Array.from(e.target.files || []);
+          const remain = Math.max(0, 6 - state.draftPhotos.length);
+          const toProcess = files.slice(0, remain);
+          for (const f of toProcess) {
+            try {
+              const dataUrl = await compressImage(f);
+              state.draftPhotos.push(dataUrl);
+            } catch (_) {
+              showToast("部分相片讀取失敗");
+            }
+          }
+          e.target.value = "";
+          renderDraftPhotos();
+        });
+
+        document.getElementById("fBannerPosY").addEventListener("input", (e) => {
+          state.draftBannerPosY = Number(e.target.value);
+          document.getElementById("focalPreviewImg").style.objectPosition = `center ${state.draftBannerPosY}%`;
+          document.getElementById("focalValText").textContent = `${state.draftBannerPosY}%`;
+        });
+
+        document.querySelectorAll("[data-focal]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.draftBannerPosY = Number(btn.dataset.focal);
+            document.getElementById("fBannerPosY").value = state.draftBannerPosY;
+            document.getElementById("focalPreviewImg").style.objectPosition = `center ${state.draftBannerPosY}%`;
+            document.getElementById("focalValText").textContent = `${state.draftBannerPosY}%`;
+          });
+        });
+
+        document.getElementById("entryForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const entry = normalizeEntry({
+            id: state.editingId || generateId(),
+            date: document.getElementById("fDate").value,
+            title: document.getElementById("fTitle").value,
+            mood: document.getElementById("fMood").value,
+            tags: document.getElementById("fTags").value,
+            summary: document.getElementById("fSummary").value,
+            family: document.getElementById("fFamily").value,
+            career: document.getElementById("fCareer").value,
+            love: document.getElementById("fLove").value,
+            hobbies: document.getElementById("fHobbies").value,
+            friends: document.getElementById("fFriends").value,
+            photos: state.draftPhotos,
+            coverIndex: state.draftCoverIndex,
+            bannerPosY: state.draftBannerPosY,
+            updatedAt: Date.now()
+          });
+
+          await persistSaveEntry(entry);
+          closeEditorModal();
+          renderAll();
+          showToast(state.editingId ? "日記已更新" : "已儲存新日記");
+        });
+
+        // Backup & Restore
+        document.getElementById("exportJsonBtn").addEventListener("click", exportJSON);
+        document.getElementById("exportTxtBtn").addEventListener("click", exportTXT);
+        document.getElementById("importJsonBtn").addEventListener("click", () => {
+          document.getElementById("importFileInput").click();
+        });
+        document.getElementById("importFileInput").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const raw = JSON.parse(String(reader.result));
+              const arr = Array.isArray(raw) ? raw : (Array.isArray(raw.entries) ? raw.entries : null);
+              if (!arr) throw new Error("格式不正確");
+              const normalized = arr.map(normalizeEntry).filter(Boolean);
+              state.pendingImportEntries = normalized;
+              document.getElementById("importSummaryText").textContent =
+                `讀取到 ${normalized.length} 篇日記（已自動補齊欄位結構）。請選擇匯入方式：`;
+              document.getElementById("importModal").classList.add("open");
+            } catch (_) {
+              showToast("無法解析 JSON 檔案");
+            }
+          };
+          reader.readAsText(file, "utf-8");
+          e.target.value = "";
+        });
+
+        document.getElementById("closeImportBtn").addEventListener("click", () => {
+          document.getElementById("importModal").classList.remove("open");
+          state.pendingImportEntries = null;
+        });
+
+        document.getElementById("importMergeBtn").addEventListener("click", async () => {
+          if (!state.pendingImportEntries) return;
+          const map = new Map(state.entries.map(e => [e.id, e]));
+          state.pendingImportEntries.forEach(item => map.set(item.id, item));
+          await persistReplaceAll(Array.from(map.values()));
+          document.getElementById("importModal").classList.remove("open");
+          state.pendingImportEntries = null;
+          renderAll();
+          showToast("已完成合併匯入");
+        });
+
+        document.getElementById("importReplaceBtn").addEventListener("click", async () => {
+          if (!state.pendingImportEntries) return;
+          await persistReplaceAll(state.pendingImportEntries);
+          document.getElementById("importModal").classList.remove("open");
+          state.pendingImportEntries = null;
+          renderAll();
+          showToast("已覆蓋並還原備份資料");
+        });
+
+        // Delete confirm
+        document.getElementById("cancelDeleteBtn").addEventListener("click", () => {
+          document.getElementById("deleteModal").classList.remove("open");
+          state.pendingDeleteId = null;
+        });
+        document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
+          if (state.pendingDeleteId) {
+            await persistDeleteEntry(state.pendingDeleteId);
+            state.pendingDeleteId = null;
+            document.getElementById("deleteModal").classList.remove("open");
+            document.getElementById("detailModal").classList.remove("open");
+            renderAll();
+            showToast("已刪除日記");
+          }
+        });
+
+        // Lightbox
+        document.getElementById("closeLightboxBtn").addEventListener("click", () => {
+          document.getElementById("lightbox").classList.remove("open");
+        });
+        document.getElementById("lightbox").addEventListener("click", (e) => {
+          if (e.target.id === "lightbox") e.target.classList.remove("open");
+        });
+
+        // Conditional Service Worker registration (GitHub Pages HTTPS only)
+        if ("serviceWorker" in navigator &&
+            location.protocol === "https:" &&
+            location.hostname.includes("github.io")) {
+          window.addEventListener("load", () => {
+            navigator.serviceWorker.register("/Diary/sw.js").catch(() => {});
+          });
+        }
+      }
+
+      async function boot() {
+        try {
+          const savedTheme = localStorage.getItem(LS_THEME_KEY);
+          if (savedTheme) applyTheme(savedTheme);
+          const savedLayout = localStorage.getItem(LS_LAYOUT_KEY);
+          if (savedLayout === "banner" || savedLayout === "compact") {
+            state.layout = savedLayout;
+            document.getElementById("layoutCompactBtn").classList.toggle("active", savedLayout === "compact");
+            document.getElementById("layoutBannerBtn").classList.toggle("active", savedLayout === "banner");
+          }
+        } catch (_) {}
+
+        bindEvents();
+        await initStorage();
+        renderAll();
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
